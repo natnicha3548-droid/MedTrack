@@ -1,0 +1,464 @@
+/* ======================================
+   ALERTS VIEW STYLES (AlertsView.css)
+   MedTrack · Bangkok Hospital Chiang Mai
+   ====================================== */
+
+.alerts-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.alerts-top-grid {
+  display: grid;
+  grid-template-columns: minmax(350px, 1.05fr) minmax(440px, 1.35fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.alerts-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr);
+  gap: 22px;
+}
+
+/* การ์ดหลักแต่ละหมวด */
+.alert-panel-card {
+  background: #ffffff;
+  border: 1px solid #d5e0ec;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 16px rgba(0, 45, 114, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.alert-panel-card:hover {
+  border-color: #bfd1e5;
+  box-shadow: 0 8px 24px rgba(0, 45, 114, 0.08);
+}
+
+.alert-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e6eef6;
+}
+
+.alert-panel-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.alert-panel-title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.alert-dept-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: #004b87;
+}
+
+.alert-panel-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e8f2fc 0%, #dbeafe 100%);
+  border: 1px solid #c6dcf5;
+  color: #003a70;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.alert-panel-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f2942;
+  letter-spacing: -0.01em;
+}
+
+.alert-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1px solid #dbe5f0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e3a5f;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.alert-view-all-btn:hover {
+  background: #e9f2fc;
+  border-color: #9ec2e6;
+  color: #003a70;
+  transform: translateX(1px);
+}
+
+/* รายการแจ้งเตือน */
+.alert-notice-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alert-notice-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.alert-notice-row:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 41, 66, 0.05);
+  transform: translateY(-1px);
+}
+
+.alert-level-badge {
+  min-width: 92px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.alert-level-badge.tone-urgent {
+  background: #B91C1C;
+  color: #FFFFFF;
+  border: 1px solid #991B1B;
+}
+
+.alert-level-badge.tone-warning {
+  background: #F0E442;
+  color: #102A43;
+  border: 1px solid #D9CC26;
+}
+
+.alert-level-badge.tone-info {
+  background: #000000;
+  color: #FFFFFF;
+  border: 1px solid #000000;
+}
+
+.alert-notice-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.alert-notice-content strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f2942;
+  line-height: 1.4;
+}
+
+.alert-notice-content small {
+  font-size: 12.5px;
+  color: #486581;
+  font-weight: 500;
+}
+
+.alert-inline-link {
+  background: #ffffff;
+  color: #003a70;
+  border: 1px solid #c5d6e8;
+  border-radius: 9px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+
+.alert-inline-link:hover {
+  background: #003a70;
+  border-color: #003a70;
+  color: #ffffff;
+}
+
+/* ตารางเครื่องที่ถึงรอบ PM */
+.pm-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #d5e0ec;
+  background: #ffffff;
+}
+
+.pm-schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.pm-schedule-table thead {
+  background: #edf2f7;
+  color: #0f2942;
+  border-bottom: 1px solid #d5e0ec;
+}
+
+.pm-schedule-table th {
+  padding: 11px 10px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.pm-schedule-table td {
+  padding: 11px 10px;
+  border-top: 1px solid #edf2f7;
+  color: #1e293b;
+  vertical-align: middle;
+}
+
+.pm-schedule-table tbody tr:nth-child(even) {
+  background: #fafcff;
+}
+
+.pm-schedule-table tbody tr:hover {
+  background: #eef6ff;
+}
+
+.pm-code-cell {
+  font-weight: 700;
+  color: #002d72;
+  white-space: nowrap;
+}
+
+.pm-status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pm-status-tag.tone-overdue {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.pm-status-tag.tone-upcoming {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+/* เครื่องรอตรวจสอบ */
+.waiting-zones-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.waiting-zone-card {
+  border: 1px solid #d5e0ec;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0, 45, 114, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.waiting-zone-card:hover {
+  transform: translateY(-2px);
+  border-color: #b4cbe4;
+  box-shadow: 0 8px 18px rgba(0, 45, 114, 0.08);
+}
+
+.waiting-zone-header {
+  background: #e6eef7;
+  border-bottom: 1px solid #d5e0ec;
+  color: #0f2942;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.waiting-zone-count {
+  padding: 16px 14px 12px;
+  text-align: center;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+
+.waiting-zone-count strong {
+  font-size: 30px;
+  font-weight: 800;
+  color: #002d72;
+  line-height: 1;
+}
+
+.waiting-zone-count span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #486581;
+}
+
+.waiting-zone-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 0 14px;
+}
+
+.waiting-zone-codes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  padding: 14px 16px 16px;
+}
+
+.waiting-code-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e3a5f;
+}
+
+.waiting-code-col span {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 3px 7px;
+  text-align: center;
+}
+
+/* สถานะการรับเรื่อง */
+.ticket-detail-box {
+  background: #f8fafc;
+  border: 1px solid #dce6f0;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ticket-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ticket-code {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f2942;
+}
+
+.ticket-device-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #486581;
+}
+
+.ticket-status-pill {
+  background: #e6f4ea;
+  color: #137333;
+  border: 1px solid #b7e1c4;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ticket-meta-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ticket-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13.5px;
+  padding: 4px 0;
+}
+
+.ticket-meta-row dt {
+  color: #486581;
+  font-weight: 500;
+}
+
+.ticket-meta-row dd {
+  margin: 0;
+  color: #0f2942;
+  font-weight: 700;
+  text-align: right;
+}
+
+@media (max-width: 1100px) {
+  .alerts-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .waiting-zones-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .alert-panel-card {
+    padding: 16px;
+  }
+
+  .waiting-zones-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .alert-notice-row {
+    flex-wrap: wrap;
+  }
+}

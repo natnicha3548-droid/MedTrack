@@ -18,6 +18,7 @@ import {
 import bhLogo from "./bangkok-hospital-logo.png";
 import infusionPumpImg from "./infusion-pump.jpg";
 import FloorPlanPage from "./FloorPlanView";
+import AlertsView from "./AlertsView";
 import "./App.css";
 
 // ======================================
@@ -552,6 +553,25 @@ export default function App() {
   };
 
   const isFloorPlan = activeMenu === "แผนผังอาคาร";
+  const isAlerts = activeMenu === "การแจ้งเตือน";
+
+  const headerEyebrow = isFloorPlan
+    ? "FLOOR PLAN / EQUIPMENT"
+    : isAlerts
+      ? "ALERTS / MAINTENANCE"
+      : "DASHBOARD / OVERVIEW";
+
+  const headerTitle = isFloorPlan
+    ? "แผนผังและรายการเครื่อง"
+    : isAlerts
+      ? "การแจ้งเตือน"
+      : "ภาพรวมเครื่องมือแพทย์";
+
+  const headerSubtitle = isFloorPlan
+    ? "ตรวจสอบตำแหน่งอุปกรณ์บนโมเดลอาคาร 3D และผัง 2D พร้อมรายการครุภัณฑ์และรายละเอียดเครื่อง"
+    : isAlerts
+      ? "ติดตามรายการแจ้งเตือน เครื่องที่ถึงรอบ PM เครื่องรอตรวจสอบ และสถานะการรับเรื่อง"
+      : "ติดตามสถานะและตำแหน่งเครื่องมือแพทย์ภายในโรงพยาบาล";
 
   return (
     <div className="app">
@@ -559,13 +579,9 @@ export default function App() {
 
       <main className="main-content">
         <PageHeader
-          eyebrow={isFloorPlan ? "FLOOR PLAN / EQUIPMENT" : "DASHBOARD / OVERVIEW"}
-          title={isFloorPlan ? "แผนผังและรายการเครื่อง" : "ภาพรวมเครื่องมือแพทย์"}
-          subtitle={
-            isFloorPlan
-              ? "ตรวจสอบตำแหน่งอุปกรณ์บนโมเดลอาคาร 3D และผัง 2D พร้อมรายการครุภัณฑ์และรายละเอียดเครื่อง"
-              : "ติดตามสถานะและตำแหน่งเครื่องมือแพทย์ภายในโรงพยาบาล"
-          }
+          eyebrow={headerEyebrow}
+          title={headerTitle}
+          subtitle={headerSubtitle}
         />
 
         {isFloorPlan ? (
@@ -585,6 +601,8 @@ export default function App() {
             onChangeSearch={setSearchQuery}
             onSelectDevice={setSelectedDeviceId}
           />
+        ) : isAlerts ? (
+          <AlertsView onOpenFloorPlan={handleOpenBuildingMap} />
         ) : (
           <div className="dashboard-content">
             <AlertSection />
@@ -606,7 +624,8 @@ export default function App() {
         )}
 
         <footer className="page-footer">
-          MedTrack · Medical Equipment Tracking System
+          <div>MedTrack · Medical Equipment Tracking System</div>
+          <p className="page-footer-note">หมายเหตุ: ข้อมูลทั้งหมดเป็นข้อมูลสมมุติเพื่อใช้ในการออกแบบระบบเท่านั้น(หากเลือกใช้ RFID จะไม่มีการแจ้งเตือนแบตเตอรี่ Tag ต่ำ โดยตำแหน่งจะอ้างอิงจากจุดอ่านล่าสุด และปรับสถานะให้เหลือ 3 รูปแบบ)</p>
         </footer>
       </main>
     </div>
