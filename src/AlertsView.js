@@ -13,8 +13,8 @@ import {
 import "./AlertsView.css";
 
 export default function AlertsView({ onOpenFloorPlan }) {
-  const [expandedSection, setExpandedSection] = useState(null);
-  const [selectedTicket, setSelectedTicket] = useState(null);
+  const [expandedSection] = useState(null);
+  const [selectedTicket] = useState(null);
 
   const notificationItems = [
     {
@@ -156,7 +156,7 @@ export default function AlertsView({ onOpenFloorPlan }) {
 
   const ticketItems = [
     {
-      code: "IV-095",
+      code: "MED-104",
       deviceId: "MED-104",
       building: "อาคาร A",
       floor: "ชั้น 2",
@@ -168,7 +168,7 @@ export default function AlertsView({ onOpenFloorPlan }) {
       time: "10:15 น."
     },
     {
-      code: "IV-096",
+      code: "MED-203",
       deviceId: "MED-203",
       building: "อาคาร B",
       floor: "ชั้น 1",
@@ -207,14 +207,13 @@ export default function AlertsView({ onOpenFloorPlan }) {
               </span>
               <h3>รายการแจ้งเตือน</h3>
             </div>
-            <button
-              type="button"
-              className="alert-view-all-btn"
-              onClick={() => setExpandedSection(expandedSection === "notifications" ? null : "notifications")}
+            <span
+              className="alert-view-all-btn is-disabled"
+              aria-disabled="true"
             >
-              <span>{expandedSection === "notifications" ? "ย่อรายการ" : "ดูทั้งหมด"}</span>
+              <span>ดูทั้งหมด</span>
               <IconArrowRight size={16} />
-            </button>
+            </span>
           </div>
 
           <div className="alert-notice-stack">
@@ -256,14 +255,13 @@ export default function AlertsView({ onOpenFloorPlan }) {
               </span>
               <h3>เครื่องที่ถึงรอบ PM</h3>
             </div>
-            <button
-              type="button"
-              className="alert-view-all-btn"
-              onClick={() => setExpandedSection(expandedSection === "pm" ? null : "pm")}
+            <span
+              className="alert-view-all-btn is-disabled"
+              aria-disabled="true"
             >
-              <span>{expandedSection === "pm" ? "ย่อรายการ" : "ดูทั้งหมด"}</span>
+              <span>ดูทั้งหมด</span>
               <IconArrowRight size={16} />
-            </button>
+            </span>
           </div>
 
           <div className="pm-table-wrap">
@@ -311,14 +309,13 @@ export default function AlertsView({ onOpenFloorPlan }) {
             </span>
             <h3>เครื่องรอตรวจสอบและกำลังตรวจสอบ</h3>
           </div>
-          <button
-            type="button"
-            className="alert-view-all-btn"
-            onClick={() => setExpandedSection(expandedSection === "checking" ? null : "checking")}
+          <span
+            className="alert-view-all-btn is-disabled"
+            aria-disabled="true"
           >
-            <span>{expandedSection === "checking" ? "ย่อรายการ" : "ดูทั้งหมด"}</span>
+            <span>ดูทั้งหมด</span>
             <IconArrowRight size={16} />
-          </button>
+          </span>
         </div>
 
         <div className="waiting-zones-grid">
@@ -393,18 +390,6 @@ export default function AlertsView({ onOpenFloorPlan }) {
               </span>
               <h3>สถานะการรับเรื่อง</h3>
             </div>
-            <button
-              type="button"
-              className="alert-view-all-btn"
-              onClick={() =>
-                setSelectedTicket(
-                  ticketItems[(ticketItems.findIndex((t) => t.code === activeTicket.code) + 1) % ticketItems.length]
-                )
-              }
-            >
-              <span>ดูทั้งหมด</span>
-              <IconArrowRight size={16} />
-            </button>
           </div>
 
           <div className="ticket-detail-box">

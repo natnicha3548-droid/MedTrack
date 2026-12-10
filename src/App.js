@@ -499,15 +499,13 @@ function BuildingSection({ building, selectedStatus, onOpenBuildingMap }) {
           <h3>{building.name}</h3>
           <span>รวมทั้งหมด {building.total} เครื่อง</span>
         </div>
-
-        <button
-          className="text-button"
-          type="button"
-          onClick={() => onOpenBuildingMap(building.name)}
+        <span
+          className="text-button is-disabled"
+          aria-disabled="true"
         >
           ดูทั้งหมด
           <IconArrowRight size={17} />
-        </button>
+        </span>
       </div>
 
       <div className="department-grid">

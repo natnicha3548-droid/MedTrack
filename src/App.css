@@ -2165,3 +2165,13 @@ button {
   stroke-width: 2.2;
   stroke-linecap: round;
 }
+
+.text-button.is-disabled,
+.text-button.is-disabled:hover,
+.text-button.is-disabled:focus,
+.text-button.is-disabled:active {
+  cursor: default;
+  pointer-events: none;
+  box-shadow: none;
+  outline: none;
+}

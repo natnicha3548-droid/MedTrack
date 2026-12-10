@@ -529,3 +529,16 @@
     flex-wrap: wrap;
   }
 }
+
+.alert-view-all-btn.is-disabled,
+.alert-view-all-btn.is-disabled:hover,
+.alert-view-all-btn.is-disabled:focus,
+.alert-view-all-btn.is-disabled:active {
+  background: #f8fafc;
+  border-color: #dbe5f0;
+  color: #1e3a5f;
+  cursor: default;
+  pointer-events: none;
+  box-shadow: none;
+  outline: none;
+}
