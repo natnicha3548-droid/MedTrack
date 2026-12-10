@@ -1326,7 +1326,21 @@ function HospitalBuildingModel({
     const creamPanelMaterial = <meshStandardMaterial color="#eae8da" roughness={0.65} />;
 
     const isSplitBuildings = buildingName === "ทุกอาคาร";
-    const rootScale = zoom * (isSplitBuildings ? 0.56 : 0.74);
+    const widthFactor = size.width < 420 ? 0.58 : size.width < 768 ? 0.72 : 1;
+    const baseScale = (isSplitBuildings ? 0.56 : 0.74) * widthFactor;
+    const rootScale = zoom * baseScale;
+    const groupPosY = size.width < 420 ? -0.35 : size.width < 768 ? -0.55 : -0.95;
+
+    useEffect(() => {
+        if (size.width < 420) {
+            camera.position.set(0, 2.5, 15.6);
+        } else if (size.width < 768) {
+            camera.position.set(0, 2.9, 16.4);
+        } else {
+            camera.position.set(0, 3.4, 17.2);
+        }
+        camera.updateProjectionMatrix();
+    }, [camera, size.width]);
 
     useFrame(({ scene }) => {
         scene.updateMatrixWorld();
@@ -1344,7 +1358,7 @@ function HospitalBuildingModel({
                 : 0;
 
             const rawX = (bOffsetX + localX) * rootScale;
-            const rawY = ((marker.storyY + 1.48) * rootScale) - 0.95;
+            const rawY = ((marker.storyY + 1.48) * rootScale) + groupPosY;
             const rawZ = localZ * rootScale;
 
             worldVec.set(
@@ -1375,7 +1389,7 @@ function HospitalBuildingModel({
         <group
             rotation={[3 * (Math.PI / 180), -16 * (Math.PI / 180), 0]}
             scale={rootScale}
-            position={[0, -0.95, 0]}
+            position={[0, groupPosY, 0]}
         >
             {isSplitBuildings && (
                 <group>
@@ -1482,8 +1496,8 @@ function Building3DCanvas({
         []
     );
 
-    const handleZoomIn = () => setZoom((value) => Math.min(1.35, Number((value + 0.08).toFixed(2))));
-    const handleZoomOut = () => setZoom((value) => Math.max(0.7, Number((value - 0.08).toFixed(2))));
+    const handleZoomIn = () => setZoom((value) => Math.min(1.45, Number((value + 0.1).toFixed(2))));
+    const handleZoomOut = () => setZoom((value) => Math.max(0.65, Number((value - 0.1).toFixed(2))));
 
     return (
         <div className="floorplan-box">
@@ -1524,7 +1538,7 @@ function Building3DCanvas({
 
                 <SceneErrorBoundary>
                     <Canvas
-                        camera={{ position: [0, 3.2, 16.5], fov: 40 }}
+                        camera={{ position: [0, 3.4, 17.2], fov: 42 }}
                         dpr={[1, 2]}
                         gl={{ antialias: true, powerPreference: "default" }}
                     >
@@ -1545,8 +1559,8 @@ function Building3DCanvas({
                         <OrbitControls
                             enableDamping
                             dampingFactor={0.08}
-                            minDistance={7}
-                            maxDistance={26}
+                            minDistance={6.5}
+                            maxDistance={28}
                             maxPolarAngle={Math.PI * 0.49}
                         />
                     </Canvas>
@@ -1910,7 +1924,7 @@ export default function FloorPlanPage({
     searchQuery = "",
     selectedDeviceId,
     focusTarget = null,
-    onClearFocusTarget = () => {},
+    onClearFocusTarget = () => { },
     onChangeBuilding = () => { },
     onChangeFloor = () => { },
     onChangeStatus = () => { },
