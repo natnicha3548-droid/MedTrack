@@ -135,7 +135,7 @@ const SUPPLEMENTAL_ROOM_DEVICES = [
         currentLocation: "อาคาร A · ชั้น 2 · ทางเดินเชื่อมหอผู้ป่วย ICU",
         zoneLabel: "ทางเดินเชื่อมหอผู้ป่วย ICU",
         zoneDuration: "25 นาที",
-        battery: "86%",
+        battery: "84%",
         pmDate: "18 ม.ค. 2570",
         x: 54,
         y: 50,
@@ -156,8 +156,8 @@ const SUPPLEMENTAL_ROOM_DEVICES = [
         currentLocation: "อาคาร A · ชั้น 2 · โซนรับคืนอุปกรณ์",
         zoneLabel: "โซนรับคืนอุปกรณ์",
         zoneDuration: "1 ชม. 10 นาที",
-        battery: "64%",
-        pmDate: "05 ก.พ. 2570",
+        battery: "58%",
+        pmDate: "15 ธ.ค. 2569",
         x: 38,
         y: 74,
         history: [
@@ -177,12 +177,12 @@ const SUPPLEMENTAL_ROOM_DEVICES = [
         currentLocation: "อาคาร B · ชั้น 1 · ห้องผู้ป่วยใน · เตียง 2",
         zoneLabel: "ห้องผู้ป่วยใน · เตียง 2",
         zoneDuration: "4 ชม. 05 นาที",
-        battery: "91%",
-        pmDate: "12 ก.พ. 2570",
+        battery: "87%",
+        pmDate: "12 ธ.ค. 2569",
         x: 48,
         y: 22,
         history: [
-            { time: "06:50 น.", detail: "เครื่องเข้าห้องผู้ป่วย ข้างเตียง 2 เริ่มใช้งานกับผู้ป่วย" }
+            { time: "06:50 น.", detail: "เครื่องเข้าห้องผู้ป่วย ข้างเตียง 2 เริ่มใช้งานกับผู้ป่วย (ใกล้ครบกำหนดรอบ PM 12 ธ.ค. 2569)" }
         ]
     },
     {
@@ -198,12 +198,12 @@ const SUPPLEMENTAL_ROOM_DEVICES = [
         currentLocation: "อาคาร B · ชั้น 1 · จุด Sub-stock ศัลยกรรม",
         zoneLabel: "จุด Sub-stock ศัลยกรรม",
         zoneDuration: "2 ชม. 15 นาที",
-        battery: "95%",
+        battery: "100%",
         pmDate: "28 ม.ค. 2570",
         x: 16,
         y: 71,
         history: [
-            { time: "08:30 น.", detail: "ผ่านการตรวจสอบและจัดเก็บที่จุด Sub-stock ศัลยกรรม พร้อมหยิบไปใช้ได้" }
+            { time: "08:30 น.", detail: "ผ่านการตรวจสอบ ชาร์จแบตเตอรี่เต็ม 100% และจัดเก็บที่จุด Sub-stock ศัลยกรรม" }
         ]
     },
     {
@@ -224,7 +224,7 @@ const SUPPLEMENTAL_ROOM_DEVICES = [
         x: 16,
         y: 26,
         history: [
-            { time: "08:00 น.", detail: "ผ่านการตรวจสอบแล้ว อยู่บนชั้นอุปกรณ์พร้อมใช้ อาคาร B ชั้น 2" }
+            { time: "08:00 น.", detail: "ผ่านการตรวจสอบแล้ว ชาร์จแบตเตอรี่เต็ม 100% อยู่บนชั้นอุปกรณ์พร้อมใช้ อาคาร B ชั้น 2" }
         ]
     },
     {
@@ -240,8 +240,8 @@ const SUPPLEMENTAL_ROOM_DEVICES = [
         currentLocation: "อาคาร B · ชั้น 2 · ห้องผู้ป่วยใน · เตียง 1",
         zoneLabel: "ห้องผู้ป่วยใน · เตียง 1",
         zoneDuration: "2 ชม. 40 นาที",
-        battery: "88%",
-        pmDate: "19 ก.พ. 2570",
+        battery: "85%",
+        pmDate: "18 ธ.ค. 2569",
         x: 33,
         y: 22,
         history: [
@@ -261,7 +261,7 @@ const SUPPLEMENTAL_ROOM_DEVICES = [
         currentLocation: "อาคาร B · ชั้น 2 · จุดตรวจสอบอุปกรณ์",
         zoneLabel: "จุดตรวจสอบอุปกรณ์",
         zoneDuration: "35 นาที",
-        battery: "76%",
+        battery: "72%",
         pmDate: "25 ม.ค. 2570",
         x: 74,
         y: 74,
@@ -332,6 +332,15 @@ function getStatusMeta(statusList, statusKey, statusText = "") {
     };
 }
 
+function extractBedSlotIndex(device, fallbackIndex = 0) {
+    const text = `${device?.zoneLabel || ""} ${device?.currentLocation || ""}`;
+    const match = text.match(/เตียง\s*0*([1-4])/);
+    if (match) {
+        return Math.max(0, Math.min(3, parseInt(match[1], 10) - 1));
+    }
+    return fallbackIndex % SHARED_STATUS_COORDS.bedsideSlots.length;
+}
+
 function resolveStatusAlignedCoords(device, statusKey, indexInFloor = 0) {
     if (statusKey === "ready") {
         const isSubStock =
@@ -346,7 +355,8 @@ function resolveStatusAlignedCoords(device, statusKey, indexInFloor = 0) {
     }
 
     if (statusKey === "bedside") {
-        const slot = SHARED_STATUS_COORDS.bedsideSlots[indexInFloor % SHARED_STATUS_COORDS.bedsideSlots.length];
+        const bedIdx = extractBedSlotIndex(device, indexInFloor);
+        const slot = SHARED_STATUS_COORDS.bedsideSlots[bedIdx];
         return { x: slot.x, y: slot.y };
     }
 
@@ -512,7 +522,6 @@ function FloorPlan2DStage({
                         จุดตรวจสอบ (กำลังตรวจสอบ)
                     </text>
 
-                    {/* วาดช่องประตูซ้าย (Ready และ Sub-stock) ทับเส้นผนังแนวตั้ง x=216 ลำดับสุดท้ายให้แสดงชัดเจน */}
                     <DoorOpening2DSvg x1={216} y1={95} x2={216} y2={145} />
                     <DoorOpening2DSvg x1={216} y1={305} x2={216} y2={355} />
                 </svg>
@@ -691,10 +700,6 @@ function FloorPlan2DCanvas({
     );
 }
 
-/* =====================================================================
-   Exact Coordinate Mapping between 2D SVG (x2d: 24..776, y2d: 20..440)
-   and 3D Inner Slab (X: -7.75..+7.75 [15.5], Z: -2.70..+2.70 [5.4])
-===================================================================== */
 function x2dTo3d(x2d) {
     return -7.75 + ((x2d - 24.0) / 752.0) * 15.5;
 }
@@ -1339,7 +1344,7 @@ function HospitalBuildingModel({
                 : 0;
 
             const rawX = (bOffsetX + localX) * rootScale;
-            const rawY = ((marker.storyY + 1.12) * rootScale) - 0.95;
+            const rawY = ((marker.storyY + 1.48) * rootScale) - 0.95;
             const rawZ = localZ * rootScale;
 
             worldVec.set(
@@ -1777,7 +1782,8 @@ function DeviceDetailModal({ device, isOpen, onClose, showHistory, onOpenHistory
                 >
                     <div className="history-modal-header">
                         <div>
-                            <h4 id="detail-modal-title">รายละเอียดเครื่อง</h4>
+                            <span className="history-modal-badge">{device.id}</span>
+                            <h4 id="detail-modal-title">{device.name}</h4>
                         </div>
                         <button
                             type="button"
@@ -1903,6 +1909,8 @@ export default function FloorPlanPage({
     departmentFilter = "all",
     searchQuery = "",
     selectedDeviceId,
+    focusTarget = null,
+    onClearFocusTarget = () => {},
     onChangeBuilding = () => { },
     onChangeFloor = () => { },
     onChangeStatus = () => { },
@@ -1910,9 +1918,39 @@ export default function FloorPlanPage({
     onChangeSearch = () => { },
     onSelectDevice = () => { }
 }) {
-    const [viewMode, setViewMode] = useState("2d");
+    const [viewMode, setViewMode] = useState("3d");
     const [showDetailModal, setShowDetailModal] = useState(false);
     const [showHistory, setShowHistory] = useState(false);
+
+    useEffect(() => {
+        if (!focusTarget) return;
+
+        if (focusTarget.building) onChangeBuilding(focusTarget.building);
+        if (focusTarget.floor) onChangeFloor(focusTarget.floor);
+        if (focusTarget.status) onChangeStatus(focusTarget.status);
+        if (focusTarget.department) onChangeDepartment(focusTarget.department);
+        if (typeof focusTarget.searchQuery === "string") {
+            onChangeSearch(focusTarget.searchQuery);
+        }
+        if (focusTarget.deviceId) {
+            onSelectDevice(focusTarget.deviceId);
+            if (focusTarget.openDetail) {
+                setShowHistory(false);
+                setShowDetailModal(true);
+            }
+        }
+
+        onClearFocusTarget();
+    }, [
+        focusTarget,
+        onChangeBuilding,
+        onChangeFloor,
+        onChangeStatus,
+        onChangeDepartment,
+        onChangeSearch,
+        onSelectDevice,
+        onClearFocusTarget
+    ]);
 
     const safeDevices = useMemo(() => {
         const base = Array.isArray(devices) ? devices : [];
@@ -1933,8 +1971,13 @@ export default function FloorPlanPage({
                     return "ชั้นอุปกรณ์พร้อมใช้";
                 }
                 if (key === "bedside") {
+                    const combined = `${device.zoneLabel || ""} ${device.currentLocation || ""}`;
+                    const bedMatch = combined.match(/เตียง\s*0*([1-4])/);
+                    if (bedMatch) {
+                        return `ห้องผู้ป่วยใน · เตียง ${parseInt(bedMatch[1], 10)}`;
+                    }
                     const currentZone = String(device.zoneLabel || "").trim();
-                    return currentZone.includes("เตียง") ? currentZone : "ห้องผู้ป่วยใน · เตียงข้างเตียง";
+                    return currentZone.includes("เตียง") ? currentZone : "ห้องผู้ป่วยใน · เตียง 1";
                 }
                 if (key === "moving") return "ทางเดินเชื่อมหอผู้ป่วย";
                 if (key === "waiting") return "โซนรับคืนอุปกรณ์";
@@ -1942,10 +1985,20 @@ export default function FloorPlanPage({
                 return "จุดอับสัญญาณ";
             })();
 
+            const normalizedBattery = key === "ready" ? "100%" : (device.battery || "85%");
+
+            const rawId = String(device.id || "").trim().toUpperCase();
+            const digitsMatch = rawId.match(/(\d+)/);
+            const medId = rawId.startsWith("MED-")
+                ? rawId
+                : (digitsMatch ? `MED-${digitsMatch[1].padStart(3, "0")}` : `MED-${rawId || "000"}`);
+
             return {
                 ...device,
+                id: medId,
                 statusKey: key,
                 statusText: meta.label,
+                battery: normalizedBattery,
                 zoneLabel: alignedZoneLabel,
                 currentLocation: `${bldg} · ${flr} · ${alignedZoneLabel}`
             };

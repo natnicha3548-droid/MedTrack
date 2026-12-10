@@ -101,7 +101,7 @@ const FLOOR_DEVICES = [
     y: 66,
     currentLocation: "อาคาร A ชั้น 1 ห้องอุปกรณ์กลาง ICU",
     zoneDuration: "45 นาที",
-    battery: "96%",
+    battery: "100%",
     pmDate: "18/12/2569",
     history: [
       { time: "13:35 น.", detail: "ย้ายเข้าพื้นที่พร้อมใช้งาน · หอผู้ป่วย ICU" },
@@ -221,7 +221,7 @@ const FLOOR_DEVICES = [
     y: 55,
     currentLocation: "อาคาร A ชั้น 2 ห้องเตรียมเครื่องมือศัลยกรรม",
     zoneDuration: "50 นาที",
-    battery: "94%",
+    battery: "100%",
     pmDate: "22/12/2569",
     history: [
       { time: "13:30 น.", detail: "พร้อมใช้งานประจำหอผู้ป่วยศัลยกรรม ชั้น 2" }
@@ -267,7 +267,7 @@ const FLOOR_DEVICES = [
     y: 62,
     currentLocation: "อาคาร B ชั้น 1 โซนเตรียมอุปกรณ์ศัลยกรรม",
     zoneDuration: "20 นาที",
-    battery: "92%",
+    battery: "100%",
     pmDate: "15/12/2569",
     history: [
       { time: "14:00 น.", detail: "พร้อมใช้งานที่อาคาร B ชั้น 1" }
@@ -538,6 +538,7 @@ export default function App() {
   const [departmentFilter, setDepartmentFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDeviceId, setSelectedDeviceId] = useState("MED-002");
+  const [floorPlanFocusTarget, setFloorPlanFocusTarget] = useState(null);
 
   const handleSelectStatus = (status) => {
     setSelectedStatus((current) =>
@@ -546,9 +547,40 @@ export default function App() {
   };
 
   const handleOpenBuildingMap = (buildingName) => {
-    setBuildingFilter(buildingName);
-    setFloorFilter("all");
-    setDepartmentFilter("all");
+    setFloorPlanFocusTarget({
+      building: buildingName,
+      floor: "all",
+      status: "all",
+      department: "all",
+      searchQuery: "",
+      deviceId: "",
+      openDetail: false
+    });
+    setActiveMenu("แผนผังอาคาร");
+  };
+
+  const handleOpenFloorPlanFromAlert = (target) => {
+    if (typeof target === "string") {
+      setFloorPlanFocusTarget({
+        building: target,
+        floor: "all",
+        status: "all",
+        department: "all",
+        searchQuery: "",
+        deviceId: "",
+        openDetail: false
+      });
+    } else if (target && typeof target === "object") {
+      setFloorPlanFocusTarget({
+        deviceId: target.deviceId || "",
+        building: target.building || "all",
+        floor: target.floor || "all",
+        status: target.status || "all",
+        department: target.department || "all",
+        searchQuery: typeof target.searchQuery === "string" ? target.searchQuery : (target.deviceId || ""),
+        openDetail: Boolean(target.openDetail)
+      });
+    }
     setActiveMenu("แผนผังอาคาร");
   };
 
@@ -594,6 +626,8 @@ export default function App() {
             departmentFilter={departmentFilter}
             searchQuery={searchQuery}
             selectedDeviceId={selectedDeviceId}
+            focusTarget={floorPlanFocusTarget}
+            onClearFocusTarget={() => setFloorPlanFocusTarget(null)}
             onChangeBuilding={setBuildingFilter}
             onChangeFloor={setFloorFilter}
             onChangeStatus={setStatusFilter}
@@ -602,7 +636,7 @@ export default function App() {
             onSelectDevice={setSelectedDeviceId}
           />
         ) : isAlerts ? (
-          <AlertsView onOpenFloorPlan={handleOpenBuildingMap} />
+          <AlertsView onOpenFloorPlan={handleOpenFloorPlanFromAlert} />
         ) : (
           <div className="dashboard-content">
             <AlertSection />

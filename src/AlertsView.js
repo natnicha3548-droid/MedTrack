@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import {
   IconBell,
   IconAlertTriangle,
+  IconBellRinging,
+  IconInfoCircle,
   IconClipboardList,
   IconActivity,
   IconBuilding,
@@ -20,83 +22,179 @@ export default function AlertsView({ onOpenFloorPlan }) {
       level: "ด่วน",
       tone: "urgent",
       title: "เครื่องถูกใช้ซ้ำโดยไม่ผ่านการตรวจสอบ",
-      meta: "MED-001 อาคาร A ชั้น 1 ห้อง ICU",
-      detail: "ตรวจพบการนำเครื่องออกจากโซนโดยยังไม่ได้ผ่านกระบวนการตรวจสอบและรีเซ็ตของฝ่าย Biomedical Engineering"
+      meta: "MED-104 · อาคาร A ชั้น 2 โซนรับคืนอุปกรณ์",
+      detail: "ตรวจพบการนำเครื่องออกจากโซนรับคืนโดยยังไม่ได้ผ่านกระบวนการตรวจสอบและรีเซ็ตของฝ่าย Biomedical Engineering",
+      target: {
+        deviceId: "MED-104",
+        building: "อาคาร A",
+        floor: "ชั้น 2",
+        searchQuery: "MED-104",
+        openDetail: true
+      }
     },
     {
       id: "notif-2",
       level: "ควรดู",
       tone: "warning",
       title: "เครื่องใกล้ถึงรอบ PM",
-      meta: "MED-002 อาคาร B ชั้น 1 ห้องฉุกเฉิน ED",
-      detail: "ครบกำหนดบำรุงรักษาเชิงป้องกัน (PM) ภายใน 7 วันข้างหน้า ควรจัดคิวตรวจสอบล่วงหน้า"
+      meta: "MED-203 · อาคาร B ชั้น 1 ห้องผู้ป่วยใน · เตียง 2",
+      detail: "ครบกำหนดบำรุงรักษาเชิงป้องกัน (PM) ภายใน 7 วันข้างหน้า (12 ธ.ค. 2569) ควรจัดคิวตรวจสอบล่วงหน้า",
+      target: {
+        deviceId: "MED-203",
+        building: "อาคาร B",
+        floor: "ชั้น 1",
+        searchQuery: "MED-203",
+        openDetail: true
+      }
     },
     {
       id: "notif-3",
       level: "แจ้งให้ทราบ",
       tone: "info",
       title: "Tag แบตเตอรี่ต่ำ",
-      meta: "MED-005 อาคาร B ชั้น 3 หอผู้ป่วยศัลยกรรม",
-      detail: "ระดับแบตเตอรี่ของ Tag ต่ำกว่าเกณฑ์ที่กำหนด ควรเปลี่ยน Tag หรือตรวจสอบสัญญาณ"
+      meta: "MED-104 · อาคาร A ชั้น 2 โซนรับคืนอุปกรณ์ (แบตเตอรี่ 58%)",
+      detail: "ระดับแบตเตอรี่ของ Tag ต่ำกว่าเกณฑ์ที่กำหนด ควรเปลี่ยน Tag หรือตรวจสอบสัญญาณระหว่างรอตรวจสอบเครื่อง",
+      target: {
+        deviceId: "MED-104",
+        building: "อาคาร A",
+        floor: "ชั้น 2",
+        searchQuery: "MED-104",
+        openDetail: true
+      }
     }
   ];
 
+  const renderAlertIcon = (tone) => {
+    switch (tone) {
+      case "urgent":
+        return <IconAlertTriangle size={16} stroke={2.2} />;
+      case "warning":
+        return <IconBellRinging size={16} stroke={2.2} />;
+      case "info":
+      default:
+        return <IconInfoCircle size={16} stroke={2.2} />;
+    }
+  };
+
   const pmScheduleRows = [
-    { code: "MED-007", building: "B", floor: "3", room: "ศัลยกรรม", dueDate: "29 พ.ย. 2569", status: "ถึงกำหนดแล้ว", statusTone: "overdue" },
-    { code: "MED-008", building: "A", floor: "1", room: "อายุรกรรม", dueDate: "2 ธ.ค. 2569", status: "ใกล้ครบกำหนด", statusTone: "upcoming" },
-    { code: "MED-009", building: "A", floor: "1", room: "ICU", dueDate: "5 ธ.ค. 2569", status: "ใกล้ครบกำหนด", statusTone: "upcoming" },
-    { code: "MED-010", building: "B", floor: "2", room: "อายุรกรรม", dueDate: "8 ธ.ค. 2569", status: "ใกล้ครบกำหนด", statusTone: "upcoming" }
+    {
+      code: "MED-203",
+      building: "อาคาร B",
+      floor: "ชั้น 1",
+      room: "ห้องผู้ป่วยใน · เตียง 2",
+      dueDate: "12 ธ.ค. 2569",
+      status: "ถึงกำหนดแล้ว",
+      statusTone: "overdue",
+      target: { deviceId: "MED-203", building: "อาคาร B", floor: "ชั้น 1", searchQuery: "MED-203", openDetail: true }
+    },
+    {
+      code: "MED-104",
+      building: "อาคาร A",
+      floor: "ชั้น 2",
+      room: "โซนรับคืนอุปกรณ์",
+      dueDate: "15 ธ.ค. 2569",
+      status: "ใกล้ครบกำหนด",
+      statusTone: "upcoming",
+      target: { deviceId: "MED-104", building: "อาคาร A", floor: "ชั้น 2", searchQuery: "MED-104", openDetail: true }
+    },
+    {
+      code: "MED-302",
+      building: "อาคาร B",
+      floor: "ชั้น 2",
+      room: "ห้องผู้ป่วยใน · เตียง 1",
+      dueDate: "18 ธ.ค. 2569",
+      status: "ใกล้ครบกำหนด",
+      statusTone: "upcoming",
+      target: { deviceId: "MED-302", building: "อาคาร B", floor: "ชั้น 2", searchQuery: "MED-302", openDetail: true }
+    },
+    {
+      code: "MED-303",
+      building: "อาคาร B",
+      floor: "ชั้น 2",
+      room: "จุดตรวจสอบอุปกรณ์",
+      dueDate: "25 ม.ค. 2570",
+      status: "ตามกำหนด",
+      statusTone: "upcoming",
+      target: { deviceId: "MED-303", building: "อาคาร B", floor: "ชั้น 2", searchQuery: "MED-303", openDetail: true }
+    }
   ];
 
   const waitingCheckZones = [
     {
       id: "zone-a1",
-      title: "จุดรับคืน ชั้น 1 อาคาร A",
-      count: 5,
-      codes: ["MED-021", "MED-024", "MED-022", "MED-025", "MED-023"]
+      title: "โซนรับคืน ชั้น 1 อาคาร A",
+      building: "อาคาร A",
+      floor: "ชั้น 1",
+      count: 1,
+      codes: ["MED-004"]
     },
     {
       id: "zone-a2",
-      title: "จุดรับคืน ชั้น 2 อาคาร A",
-      count: 3,
-      codes: ["MED-031", "MED-032", "MED-033"]
+      title: "โซนรับคืน ชั้น 2 อาคาร A",
+      building: "อาคาร A",
+      floor: "ชั้น 2",
+      count: 1,
+      codes: ["MED-104"]
     },
     {
       id: "zone-b1",
-      title: "จุดรับคืน ชั้น 1 อาคาร B",
-      count: 4,
-      codes: ["MED-041", "MED-044", "MED-042", "MED-043"]
+      title: "จุดตรวจสอบ ชั้น 1 อาคาร B",
+      building: "อาคาร B",
+      floor: "ชั้น 1",
+      count: 1,
+      codes: ["MED-202"]
     },
     {
       id: "zone-b2",
-      title: "จุดรับคืน ชั้น 2 อาคาร B",
-      count: 6,
-      codes: ["MED-061", "MED-064", "MED-062", "MED-065", "MED-063", "MED-066"]
+      title: "จุดตรวจสอบ ชั้น 2 อาคาร B",
+      building: "อาคาร B",
+      floor: "ชั้น 2",
+      count: 1,
+      codes: ["MED-303"]
     }
   ];
 
   const ticketItems = [
     {
       code: "IV-095",
-      deviceName: "เครื่อง Infusion Pump · อาคาร A ชั้น 1",
+      deviceId: "MED-104",
+      building: "อาคาร A",
+      floor: "ชั้น 2",
+      deviceName: "Infusion Pump · อาคาร A ชั้น 2 · โซนรับคืนอุปกรณ์",
       status: "รับเรื่องแล้ว",
-      detail: "ตรวจสอบสัญญาณ Tag",
+      detail: "ตรวจสอบสถานะเครื่องรอตรวจสอบหลังใช้งานและเปลี่ยน Tag แบตเตอรี่",
       assignee: "คุณณัฐพล",
-      date: "29 พ.ย. 2569",
-      time: "14:25 น."
+      date: "10 ธ.ค. 2569",
+      time: "10:15 น."
     },
     {
       code: "IV-096",
-      deviceName: "เครื่อง Infusion Pump · อาคาร B ชั้น 1",
+      deviceId: "MED-203",
+      building: "อาคาร B",
+      floor: "ชั้น 1",
+      deviceName: "Infusion Pump · อาคาร B ชั้น 1 · ห้องผู้ป่วยใน · เตียง 2",
       status: "รับเรื่องแล้ว",
-      detail: "ตรวจสอบรอบ PM และแบตเตอรี่",
+      detail: "วางแผนบำรุงรักษาเชิงป้องกัน (PM) รอบวันที่ 12 ธ.ค. 2569",
       assignee: "คุณกมลชนก",
-      date: "29 พ.ย. 2569",
-      time: "15:10 น."
+      date: "10 ธ.ค. 2569",
+      time: "11:05 น."
     }
   ];
 
   const activeTicket = selectedTicket || ticketItems[0];
+
+  const handleOpenOnFloorPlan = (target) => {
+    if (!onOpenFloorPlan || !target) return;
+    onOpenFloorPlan({
+      deviceId: target.deviceId || "",
+      building: target.building || "all",
+      floor: target.floor || "all",
+      status: "all",
+      department: "all",
+      searchQuery: target.searchQuery || target.deviceId || "",
+      openDetail: Boolean(target.openDetail)
+    });
+  };
 
   return (
     <div className="dashboard-content alerts-page">
@@ -121,9 +219,12 @@ export default function AlertsView({ onOpenFloorPlan }) {
 
           <div className="alert-notice-stack">
             {notificationItems.map((item) => (
-              <div key={item.id} className={`alert-notice-row tone-${item.tone}`}>
+              <div
+                key={item.id}
+                className={`alert-notice-row tone-${item.tone} ${item.id === "notif-2" ? "alert-notice-row--pm" : ""}`}
+              >
                 <span className={`alert-level-badge tone-${item.tone}`}>
-                  <IconAlertTriangle size={15} stroke={2.1} />
+                  {renderAlertIcon(item.tone)}
                   <span>{item.level}</span>
                 </span>
                 <div className="alert-notice-content">
@@ -137,7 +238,7 @@ export default function AlertsView({ onOpenFloorPlan }) {
                   <button
                     type="button"
                     className="alert-inline-link"
-                    onClick={() => onOpenFloorPlan(item.meta.includes("อาคาร B") ? "อาคาร B" : "อาคาร A")}
+                    onClick={() => handleOpenOnFloorPlan(item.target)}
                   >
                     ดูบนผัง
                   </button>
@@ -179,7 +280,11 @@ export default function AlertsView({ onOpenFloorPlan }) {
               </thead>
               <tbody>
                 {pmScheduleRows.map((row) => (
-                  <tr key={row.code}>
+                  <tr
+                    key={row.code}
+                    style={{ cursor: onOpenFloorPlan ? "pointer" : "default" }}
+                    onClick={() => handleOpenOnFloorPlan(row.target)}
+                  >
                     <td className="pm-code-cell">{row.code}</td>
                     <td>{row.building}</td>
                     <td>{row.floor}</td>
@@ -204,7 +309,7 @@ export default function AlertsView({ onOpenFloorPlan }) {
             <span className="alert-panel-icon">
               <IconActivity size={22} stroke={2} />
             </span>
-            <h3>เครื่องรอตรวจสอบ</h3>
+            <h3>เครื่องรอตรวจสอบและกำลังตรวจสอบ</h3>
           </div>
           <button
             type="button"
@@ -234,12 +339,42 @@ export default function AlertsView({ onOpenFloorPlan }) {
                 <div className="waiting-zone-codes">
                   <div className="waiting-code-col">
                     {leftCol.map((code) => (
-                      <span key={code}>{code}</span>
+                      <button
+                        key={code}
+                        type="button"
+                        className="waiting-code-btn"
+                        onClick={() =>
+                          handleOpenOnFloorPlan({
+                            deviceId: code,
+                            building: zone.building,
+                            floor: zone.floor,
+                            searchQuery: code,
+                            openDetail: true
+                          })
+                        }
+                      >
+                        {code}
+                      </button>
                     ))}
                   </div>
                   <div className="waiting-code-col">
                     {rightCol.map((code) => (
-                      <span key={code}>{code}</span>
+                      <button
+                        key={code}
+                        type="button"
+                        className="waiting-code-btn"
+                        onClick={() =>
+                          handleOpenOnFloorPlan({
+                            deviceId: code,
+                            building: zone.building,
+                            floor: zone.floor,
+                            searchQuery: code,
+                            openDetail: true
+                          })
+                        }
+                      >
+                        {code}
+                      </button>
                     ))}
                   </div>
                 </div>
@@ -278,7 +413,26 @@ export default function AlertsView({ onOpenFloorPlan }) {
                 <h4 className="ticket-code">{activeTicket.code}</h4>
                 <p className="ticket-device-sub">{activeTicket.deviceName}</p>
               </div>
-              <span className="ticket-status-pill">{activeTicket.status}</span>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <span className="ticket-status-pill">{activeTicket.status}</span>
+                {onOpenFloorPlan && (
+                  <button
+                    type="button"
+                    className="alert-inline-link"
+                    onClick={() =>
+                      handleOpenOnFloorPlan({
+                        deviceId: activeTicket.deviceId,
+                        building: activeTicket.building,
+                        floor: activeTicket.floor,
+                        searchQuery: activeTicket.deviceId,
+                        openDetail: true
+                      })
+                    }
+                  >
+                    ดูบนผัง
+                  </button>
+                )}
+              </div>
             </div>
 
             <dl className="ticket-meta-list">
@@ -305,4 +459,3 @@ export default function AlertsView({ onOpenFloorPlan }) {
     </div>
   );
 }
-
