@@ -3,10 +3,15 @@
    MedTrack · Bangkok Hospital Chiang Mai
    ====================================== */
 
+/* ธีมเรียบคมสไตล์ Bangkok Hospital Chiang Mai (ไม่ไล่สี ขอบบางคม) */
 .alerts-page {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #F4F7FB;
+  border: 1px solid #E2E8F0;
 }
 
 .alerts-top-grid {
@@ -23,14 +28,13 @@
   align-items: stretch;
 }
 
-/* การ์ดหลักแต่ละหมวด — ความสูงเท่ากันและจัดสัดส่วนเป็นระเบียบ */
 .alert-panel-card {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F9FCFF 100%);
-  border: 1px solid #C8DFF7;
-  border-top: 3.5px solid #1976D2;
-  border-radius: 16px;
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  border-top: 3.5px solid #12357A;
+  border-radius: 12px;
   padding: 20px 22px;
-  box-shadow: 0 4px 16px rgba(13, 71, 161, 0.05);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -41,8 +45,8 @@
 }
 
 .alert-panel-card:hover {
-  border-color: #9AC5F0;
-  box-shadow: 0 8px 24px rgba(13, 71, 161, 0.085);
+  border-color: #CBD5E1;
+  box-shadow: none;
 }
 
 .alert-panel-header {
@@ -51,7 +55,7 @@
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #D4E5F6;
+  border-bottom: 1px solid #E2E8F0;
   min-height: 46px;
 }
 
@@ -65,37 +69,38 @@
 .alert-panel-icon {
   width: 38px;
   height: 38px;
-  border-radius: 11px;
-  background: #1453B8;
-  border: 2px solid #6BA8FF;
+  border-radius: 10px;
+  background-color: #12357A;
+  border: 1px solid #12357A;
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(10, 46, 110, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: none;
 }
 
 .alert-panel-header h3 {
   margin: 0;
   font-size: 17px;
   font-weight: 700;
-  color: #0A2E6E;
+  color: #12357A;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
+/* ซ่อนสไตล์ปุ่ม/ป้าย ดูทั้งหมด:
 .alert-view-all-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #F0F7FF;
-  border: 1px solid #C2DCF6;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
   border-radius: 999px;
   padding: 6px 13px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #0D47A1;
+  color: #1D4ED8;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -103,12 +108,13 @@
 }
 
 .alert-view-all-btn:hover {
-  background: #DFEEFC;
-  border-color: #87B9EB;
-  color: #0A2E6E;
+  background: linear-gradient(110deg, #DC2626 0%, #EF4444 100%);
+  border-color: #FCA5A5;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
 }
+*/
 
-/* รายการแจ้งเตือน */
 .alert-notice-stack {
   display: flex;
   flex-direction: column;
@@ -122,9 +128,9 @@
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border-radius: 12px;
-  background: #F4F9FF;
-  border: 1px solid #D4E5F6;
+  border-radius: 10px;
+  background-color: #FAFBFC;
+  border: 1px solid #E2E8F0;
   border-left-width: 4px;
   min-width: 0;
   flex: 1 1 auto;
@@ -132,8 +138,8 @@
 }
 
 .alert-notice-row.tone-urgent {
-  border-left-color: #E0284F;
-  background: linear-gradient(90deg, #FFF3F6 0%, #FFFFFF 100%);
+  border-left-color: #C81E2B;
+  background-color: #ffffff;
 }
 
 .alert-notice-row.tone-warning {
@@ -141,13 +147,13 @@
 }
 
 .alert-notice-row.tone-info {
-  border-left-color: #000000;
+  border-left-color: #0F172A;
 }
 
 .alert-notice-row:hover {
-  background: #ffffff;
-  border-color: #B9D6F3;
-  box-shadow: 0 4px 12px rgba(13, 71, 161, 0.05);
+  background-color: #ffffff;
+  border-color: #CBD5E1;
+  box-shadow: none;
 }
 
 .alert-level-badge {
@@ -165,9 +171,9 @@
 }
 
 .alert-level-badge.tone-urgent {
-  background: linear-gradient(115deg, #BE123C 0%, #E0284F 100%);
+  background-color: #C81E2B;
   color: #FFFFFF;
-  border: 1px solid #9F1239;
+  border: 1px solid #C81E2B;
 }
 
 .alert-level-badge.tone-warning {
@@ -177,9 +183,9 @@
 }
 
 .alert-level-badge.tone-info {
-  background: #111827;
+  background-color: #0F172A;
   color: #FFFFFF;
-  border: 1px solid #090D16;
+  border: 1px solid #0F172A;
 }
 
 .alert-notice-content {
@@ -194,7 +200,7 @@
   display: block;
   font-size: 14px;
   font-weight: 700;
-  color: #0A2E6E;
+  color: #0F172A;
   line-height: 1.35;
   white-space: nowrap;
   overflow: hidden;
@@ -204,7 +210,7 @@
 .alert-notice-content small {
   display: block;
   font-size: 12.5px;
-  color: #2F4B6E;
+  color: #334155;
   font-weight: 500;
   line-height: 1.35;
   white-space: nowrap;
@@ -215,18 +221,18 @@
 .alert-notice-extra {
   margin: 6px 0 0;
   font-size: 12px;
-  color: #27415F;
+  color: #334155;
   line-height: 1.45;
-  background: #E8F3FF;
+  background: #EFF6FF;
   padding: 7px 10px;
   border-radius: 8px;
   white-space: normal;
 }
 
 .alert-inline-link {
-  background: #ffffff;
-  color: #0D47A1;
-  border: 1px solid #B5D2F0;
+  background-color: #ffffff;
+  color: #12357A;
+  border: 1px solid #CBD5E1;
   border-radius: 8px;
   padding: 6px 12px;
   font-size: 12px;
@@ -238,18 +244,17 @@
 }
 
 .alert-inline-link:hover {
-  background: linear-gradient(110deg, #0E4DA4 0%, #1E78E5 50%, #009EC2 100%);
-  border-color: #009EC2;
+  background-color: #C81E2B;
+  border-color: #C81E2B;
   color: #ffffff;
 }
 
-/* ตารางเครื่องที่ถึงรอบ PM — ทุกคอลัมน์ตัวอักษรอยู่บรรทัดเดียวกัน */
 .pm-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border-radius: 12px;
-  border: 1px solid #C8DFF7;
-  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background-color: #ffffff;
   flex: 1 1 auto;
 }
 
@@ -261,9 +266,9 @@
 }
 
 .pm-schedule-table thead {
-  background: linear-gradient(110deg, #E4F1FE 0%, #EAF7FC 65%, #FFF2F6 100%);
-  color: #0A2E6E;
-  border-bottom: 1.5px solid #BBD7F3;
+  background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+  color: #12357A;
+  border-bottom: 1.5px solid #BFDBFE;
 }
 
 .pm-schedule-table th {
@@ -275,23 +280,23 @@
 
 .pm-schedule-table td {
   padding: 10px 12px;
-  border-top: 1px solid #E6EFF8;
-  color: #162E4A;
+  border-top: 1px solid #EFF6FF;
+  color: #334155;
   vertical-align: middle;
   white-space: nowrap;
 }
 
 .pm-schedule-table tbody tr:nth-child(even) {
-  background: #F7FAFE;
+  background: #F8FAFC;
 }
 
 .pm-schedule-table tbody tr:hover {
-  background: #EEF6FF;
+  background-color: #F8FAFC;
 }
 
 .pm-code-cell {
   font-weight: 700;
-  color: #0D47A1;
+  color: #1D4ED8;
   white-space: nowrap;
 }
 
@@ -306,9 +311,9 @@
 }
 
 .pm-status-tag.tone-overdue {
-  background: #FFE2E8;
-  color: #9F1239;
-  border: 1px solid #FBC2CE;
+  background: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
 }
 
 .pm-status-tag.tone-upcoming {
@@ -317,7 +322,6 @@
   border: 1px solid #fde68a;
 }
 
-/* เครื่องรอตรวจสอบและกำลังตรวจสอบ — การ์ด 4 คอลัมน์ความสูงเท่ากันและสีสดใสสะอาดตา */
 .waiting-zones-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -326,29 +330,28 @@
 }
 
 .waiting-zone-card {
-  border: 1px solid #C4DDF7;
-  border-radius: 14px;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
   overflow: hidden;
-  background: linear-gradient(180deg, #ffffff 0%, #F5FAFF 100%);
+  background-color: #ffffff;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   height: 100%;
   min-width: 0;
-  box-shadow: 0 2px 8px rgba(13, 71, 161, 0.04);
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.04);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .waiting-zone-card:hover {
-  transform: translateY(-2px);
-  border-color: #009EC2;
-  box-shadow: 0 8px 18px rgba(13, 71, 161, 0.085);
+  border-color: #CBD5E1;
+  box-shadow: none;
 }
 
 .waiting-zone-header {
-  background: linear-gradient(110deg, #E2F1FF 0%, #E2F6FB 55%, #FFF1F5 100%);
-  border-bottom: 1.5px solid #BBD7F3;
-  color: #0A2E6E;
+  background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+  border-bottom: 1.5px solid #BFDBFE;
+  color: #12357A;
   padding: 10px 12px;
   font-size: 12.5px;
   font-weight: 700;
@@ -379,20 +382,20 @@
 .waiting-zone-count strong {
   font-size: 28px;
   font-weight: 800;
-  color: #0E4DA4;
+  color: #12357A;
   line-height: 1;
 }
 
 .waiting-zone-count span {
   font-size: 13px;
   font-weight: 600;
-  color: #2F4B6E;
+  color: #334155;
   white-space: nowrap;
 }
 
 .waiting-zone-divider {
   height: 1px;
-  background: #D4E5F6;
+  background: #DBEAFE;
   margin: 0 12px;
 }
 
@@ -413,30 +416,29 @@
 }
 
 .waiting-code-btn {
-  background: #E8F3FF;
-  border: 1px solid #B9D6F3;
-  border-radius: 7px;
+  background-color: #F4F7FB;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
   padding: 5px 10px;
   font-size: 12.5px;
   font-weight: 700;
-  color: #0A2E6E;
+  color: #12357A;
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.15s ease;
 }
 
 .waiting-code-btn:hover {
-  background: linear-gradient(110deg, #0E4DA4 0%, #009EC2 100%);
-  border-color: #009EC2;
+  background-color: #C81E2B;
+  border-color: #C81E2B;
   color: #ffffff;
 }
 
-/* สถานะการรับเรื่อง */
 .ticket-detail-box {
-  background: #F4F9FF;
-  border: 1px solid #CCE0F4;
-  border-left: 4px solid #1976D2;
-  border-radius: 12px;
+  background-color: #FAFBFC;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid #12357A;
+  border-radius: 10px;
   padding: 16px 20px;
   display: flex;
   flex-direction: column;
@@ -449,21 +451,21 @@
   justify-content: space-between;
   gap: 14px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #D4E5F6;
+  border-bottom: 1px solid #E2E8F0;
 }
 
 .ticket-code {
   margin: 0;
   font-size: 17px;
   font-weight: 800;
-  color: #0A2E6E;
+  color: #12357A;
   white-space: nowrap;
 }
 
 .ticket-device-sub {
   margin: 3px 0 0;
   font-size: 12.5px;
-  color: #2F4B6E;
+  color: #334155;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -497,14 +499,14 @@
 }
 
 .ticket-meta-row dt {
-  color: #2F4B6E;
+  color: #334155;
   font-weight: 500;
   white-space: nowrap;
 }
 
 .ticket-meta-row dd {
   margin: 0;
-  color: #0A2E6E;
+  color: #12357A;
   font-weight: 700;
   text-align: right;
   white-space: nowrap;
@@ -534,15 +536,17 @@
   }
 }
 
+/* ซ่อนสไตล์สถานะปิดใช้งานของปุ่ม/ป้าย ดูทั้งหมด:
 .alert-view-all-btn.is-disabled,
 .alert-view-all-btn.is-disabled:hover,
 .alert-view-all-btn.is-disabled:focus,
 .alert-view-all-btn.is-disabled:active {
-  background: #F0F7FF;
-  border-color: #C2DCF6;
-  color: #0D47A1;
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #1D4ED8;
   cursor: default;
   pointer-events: none;
   box-shadow: none;
   outline: none;
 }
+*/

@@ -21,7 +21,8 @@ import {
     IconZoomOut,
     IconX
 } from "@tabler/icons-react";
-import infusionPumpImg from "./infusion-pump.jpg";
+import infusionPumpImg from "../infusion-pump.jpg";
+import "../css/FloorPlanView.css";
 
 function IconMovingMonitor(props) {
     const size = props.size || 16;
@@ -48,56 +49,7 @@ function IconMovingMonitor(props) {
     );
 }
 
-const CANONICAL_STATUS_LIST = [
-    {
-        key: "ready",
-        label: "พร้อมใช้",
-        meaning: "ตรวจสอบแล้ว หยิบไปใช้ได้",
-        trigger: "เครื่องอยู่บนชั้นพร้อมใช้หรือ Sub-stock หลังผ่านการตรวจสอบ",
-        color: "#00875A",
-        icon: IconCircleCheck
-    },
-    {
-        key: "bedside",
-        label: "กำลังใช้งาน (ข้างเตียง)",
-        meaning: "กำลังใช้กับผู้ป่วย",
-        trigger: "เครื่องเข้าห้องผู้ป่วย",
-        color: "#0065A3",
-        icon: IconBed
-    },
-    {
-        key: "moving",
-        label: "กำลังใช้งาน (ระหว่างเคลื่อนย้าย)",
-        meaning: "ยังใช้กับผู้ป่วยอยู่ แต่กำลังเคลื่อนที่",
-        trigger: "ผู้ป่วยไปทำหัตถการหรือย้ายห้องพร้อมเครื่อง",
-        color: "#2589C9",
-        icon: IconMovingMonitor
-    },
-    {
-        key: "waiting",
-        label: "รอตรวจสอบ",
-        meaning: "ใช้เสร็จแล้ว รอฝ่าย Biomedical Engineering ตรวจ",
-        trigger: "เครื่องเข้าโซนรับคืน",
-        color: "#A64D85",
-        icon: IconClock
-    },
-    {
-        key: "checking",
-        label: "กำลังตรวจสอบ",
-        meaning: "อยู่ระหว่างตรวจและรีเซ็ต",
-        trigger: "เครื่องอยู่ที่จุดตรวจสอบ",
-        color: "#C98200",
-        icon: IconClipboardCheck
-    },
-    {
-        key: "offline",
-        label: "ไม่พบสัญญาณ",
-        meaning: "ระบบไม่ได้ยินสัญญาณจาก Tag",
-        trigger: "ออกนอกอาคาร แบตเตอรี่หมด Tag หลุด หรืออยู่ในจุดอับสัญญาณ",
-        color: "#64748B",
-        icon: IconWifiOff
-    }
-];
+const CANONICAL_STATUS_LIST = [{ key: "ready", label: "พร้อมใช้", meaning: "ตรวจสอบแล้ว หยิบไปใช้ได้", trigger: "เครื่องอยู่บนชั้นพร้อมใช้หรือ Sub-stock หลังผ่านการตรวจสอบ", color: "#00875A", icon: IconCircleCheck }, { key: "bedside", label: "กำลังใช้งาน (ข้างเตียง)", meaning: "กำลังใช้กับผู้ป่วย", trigger: "เครื่องเข้าห้องผู้ป่วย", color: "#0065A3", icon: IconBed }, { key: "moving", label: "กำลังใช้งาน (ระหว่างเคลื่อนย้าย)", meaning: "ยังใช้กับผู้ป่วยอยู่ แต่กำลังเคลื่อนที่", trigger: "ผู้ป่วยไปทำหัตถการหรือย้ายห้องพร้อมเครื่อง", color: "#2589C9", icon: IconMovingMonitor }, { key: "waiting", label: "รอตรวจสอบ", meaning: "ใช้เสร็จแล้ว รอฝ่าย Biomedical Engineering ตรวจ", trigger: "เครื่องเข้าโซนรับคืน", color: "#A64D85", icon: IconClock }, { key: "checking", label: "กำลังตรวจสอบ", meaning: "อยู่ระหว่างตรวจและรีเซ็ต", trigger: "เครื่องอยู่ที่จุดตรวจสอบ", color: "#C98200", icon: IconClipboardCheck }, { key: "offline", label: "ไม่พบสัญญาณ", meaning: "ระบบไม่ได้ยินสัญญาณจาก Tag", trigger: "ออกนอกอาคาร แบตเตอรี่หมด Tag หลุด หรืออยู่ในจุดอับสัญญาณ", color: "#64748B", icon: IconWifiOff }];
 
 const FALLBACK_STATUS = CANONICAL_STATUS_LIST[0];
 
@@ -121,154 +73,135 @@ const SHARED_STATUS_COORDS = {
     offlineZone: { x: 88.8, y: 47.5 }
 };
 
-const SUPPLEMENTAL_ROOM_DEVICES = [
-    {
-        id: "MED-103",
-        markerNo: 3,
-        name: "Infusion Pump",
-        model: "Terumo TE-LM700",
-        building: "อาคาร A",
-        floor: "ชั้น 2",
-        department: "หอผู้ป่วย ICU",
-        statusKey: "moving",
-        statusText: "กำลังใช้งาน (ระหว่างเคลื่อนย้าย)",
-        currentLocation: "อาคาร A · ชั้น 2 · ทางเดินเชื่อมหอผู้ป่วย ICU",
-        zoneLabel: "ทางเดินเชื่อมหอผู้ป่วย ICU",
-        zoneDuration: "25 นาที",
-        battery: "84%",
-        pmDate: "18 ม.ค. 2570",
-        x: 54,
-        y: 50,
-        history: [
-            { time: "10:30 น.", detail: "ผู้ป่วยกำลังย้ายห้องพร้อมเครื่องบนทางเดินเชื่อมหอผู้ป่วย ICU อาคาร A ชั้น 2" }
-        ]
-    },
-    {
-        id: "MED-104",
-        markerNo: 4,
-        name: "Infusion Pump",
-        model: "B.Braun Infusomat Space",
-        building: "อาคาร A",
-        floor: "ชั้น 2",
-        department: "หอผู้ป่วยอายุรกรรม",
-        statusKey: "waiting",
-        statusText: "รอตรวจสอบ",
-        currentLocation: "อาคาร A · ชั้น 2 · โซนรับคืนอุปกรณ์",
-        zoneLabel: "โซนรับคืนอุปกรณ์",
-        zoneDuration: "1 ชม. 10 นาที",
-        battery: "58%",
-        pmDate: "15 ธ.ค. 2569",
-        x: 38,
-        y: 74,
-        history: [
-            { time: "09:45 น.", detail: "ใช้เสร็จแล้ว เข้าโซนรับคืนอุปกรณ์ รอฝ่าย Biomedical Engineering ตรวจ" }
-        ]
-    },
-    {
-        id: "MED-203",
-        markerNo: 3,
-        name: "Infusion Pump",
-        model: "B.Braun Infusomat Space",
-        building: "อาคาร B",
-        floor: "ชั้น 1",
-        department: "หอผู้ป่วย ICU",
-        statusKey: "bedside",
-        statusText: "กำลังใช้งาน (ข้างเตียง)",
-        currentLocation: "อาคาร B · ชั้น 1 · ห้องผู้ป่วยใน · เตียง 2",
-        zoneLabel: "ห้องผู้ป่วยใน · เตียง 2",
-        zoneDuration: "4 ชม. 05 นาที",
-        battery: "87%",
-        pmDate: "12 ธ.ค. 2569",
-        x: 48,
-        y: 22,
-        history: [
-            { time: "06:50 น.", detail: "เครื่องเข้าห้องผู้ป่วย ข้างเตียง 2 เริ่มใช้งานกับผู้ป่วย (ใกล้ครบกำหนดรอบ PM 12 ธ.ค. 2569)" }
-        ]
-    },
-    {
-        id: "MED-204",
-        markerNo: 4,
-        name: "Infusion Pump",
-        model: "Terumo TE-LM700",
-        building: "อาคาร B",
-        floor: "ชั้น 1",
-        department: "หอผู้ป่วยศัลยกรรม",
-        statusKey: "ready",
-        statusText: "พร้อมใช้",
-        currentLocation: "อาคาร B · ชั้น 1 · จุด Sub-stock ศัลยกรรม",
-        zoneLabel: "จุด Sub-stock ศัลยกรรม",
-        zoneDuration: "2 ชม. 15 นาที",
-        battery: "100%",
-        pmDate: "28 ม.ค. 2570",
-        x: 16,
-        y: 71,
-        history: [
-            { time: "08:30 น.", detail: "ผ่านการตรวจสอบ ชาร์จแบตเตอรี่เต็ม 100% และจัดเก็บที่จุด Sub-stock ศัลยกรรม" }
-        ]
-    },
-    {
-        id: "MED-301",
-        markerNo: 1,
-        name: "Infusion Pump",
-        model: "Terumo TE-LM700",
-        building: "อาคาร B",
-        floor: "ชั้น 2",
-        department: "หอผู้ป่วยอายุรกรรม",
-        statusKey: "ready",
-        statusText: "พร้อมใช้",
-        currentLocation: "อาคาร B · ชั้น 2 · ชั้นอุปกรณ์พร้อมใช้",
-        zoneLabel: "ชั้นอุปกรณ์พร้อมใช้",
-        zoneDuration: "5 ชม. 20 นาที",
-        battery: "100%",
-        pmDate: "10 มี.ค. 2570",
-        x: 16,
-        y: 26,
-        history: [
-            { time: "08:00 น.", detail: "ผ่านการตรวจสอบแล้ว ชาร์จแบตเตอรี่เต็ม 100% อยู่บนชั้นอุปกรณ์พร้อมใช้ อาคาร B ชั้น 2" }
-        ]
-    },
-    {
-        id: "MED-302",
-        markerNo: 2,
-        name: "Infusion Pump",
-        model: "B.Braun Infusomat Space",
-        building: "อาคาร B",
-        floor: "ชั้น 2",
-        department: "หอผู้ป่วยอายุรกรรม",
-        statusKey: "bedside",
-        statusText: "กำลังใช้งาน (ข้างเตียง)",
-        currentLocation: "อาคาร B · ชั้น 2 · ห้องผู้ป่วยใน · เตียง 1",
-        zoneLabel: "ห้องผู้ป่วยใน · เตียง 1",
-        zoneDuration: "2 ชม. 40 นาที",
-        battery: "85%",
-        pmDate: "18 ธ.ค. 2569",
-        x: 33,
-        y: 22,
-        history: [
-            { time: "08:15 น.", detail: "เครื่องเข้าห้องผู้ป่วย ข้างเตียง 1 ใช้งานข้างเตียงกับผู้ป่วย" }
-        ]
-    },
-    {
-        id: "MED-303",
-        markerNo: 3,
-        name: "Infusion Pump",
-        model: "Terumo TE-LM700",
-        building: "อาคาร B",
-        floor: "ชั้น 2",
-        department: "หอผู้ป่วยศัลยกรรม",
-        statusKey: "checking",
-        statusText: "กำลังตรวจสอบ",
-        currentLocation: "อาคาร B · ชั้น 2 · จุดตรวจสอบอุปกรณ์",
-        zoneLabel: "จุดตรวจสอบอุปกรณ์",
-        zoneDuration: "35 นาที",
-        battery: "72%",
-        pmDate: "25 ม.ค. 2570",
-        x: 74,
-        y: 74,
-        history: [
-            { time: "10:20 น.", detail: "อยู่ที่จุดตรวจสอบ อยู่ระหว่างตรวจและรีเซ็ตระบบ" }
-        ]
-    }
+const SUPPLEMENTAL_ROOM_DEVICES = [{
+    id: "MED-103", markerNo: 3, name: "Infusion Pump", model: "Terumo TE-LM700", building: "อาคาร A", floor: "ชั้น 2", department: "หอผู้ป่วย ICU", statusKey: "moving", statusText: "กำลังใช้งาน (ระหว่างเคลื่อนย้าย)", currentLocation: "อาคาร A · ชั้น 2 · ทางเดินเชื่อมหอผู้ป่วย ICU", zoneLabel: "ทางเดินเชื่อมหอผู้ป่วย ICU", zoneDuration: "25 นาที", battery: "84%", pmDate: "18 ม.ค. 2570", x: 54, y: 50, history: [{ time: "10:30 น.", detail: "ผู้ป่วยกำลังย้ายห้องพร้อมเครื่องบนทางเดินเชื่อมหอผู้ป่วย ICU อาคาร A ชั้น 2" }]
+},
+{
+    id: "MED-104",
+    markerNo: 4,
+    name: "Infusion Pump",
+    model: "B.Braun Infusomat Space",
+    building: "อาคาร A",
+    floor: "ชั้น 2",
+    department: "หอผู้ป่วยอายุรกรรม",
+    statusKey: "waiting",
+    statusText: "รอตรวจสอบ",
+    currentLocation: "อาคาร A · ชั้น 2 · โซนรับคืนอุปกรณ์",
+    zoneLabel: "โซนรับคืนอุปกรณ์",
+    zoneDuration: "1 ชม. 10 นาที",
+    battery: "58%",
+    pmDate: "15 ธ.ค. 2569",
+    x: 38,
+    y: 74,
+    history: [
+        { time: "09:45 น.", detail: "ใช้เสร็จแล้ว เข้าโซนรับคืนอุปกรณ์ รอฝ่าย Biomedical Engineering ตรวจ" }
+    ]
+},
+{
+    id: "MED-203",
+    markerNo: 3,
+    name: "Infusion Pump",
+    model: "B.Braun Infusomat Space",
+    building: "อาคาร B",
+    floor: "ชั้น 1",
+    department: "หอผู้ป่วย ICU",
+    statusKey: "bedside",
+    statusText: "กำลังใช้งาน (ข้างเตียง)",
+    currentLocation: "อาคาร B · ชั้น 1 · ห้องผู้ป่วยใน · เตียง 2",
+    zoneLabel: "ห้องผู้ป่วยใน · เตียง 2",
+    zoneDuration: "4 ชม. 05 นาที",
+    battery: "87%",
+    pmDate: "12 ธ.ค. 2569",
+    x: 48,
+    y: 22,
+    history: [
+        { time: "06:50 น.", detail: "เครื่องเข้าห้องผู้ป่วย ข้างเตียง 2 เริ่มใช้งานกับผู้ป่วย (ใกล้ครบกำหนดรอบ PM 12 ธ.ค. 2569)" }
+    ]
+},
+{
+    id: "MED-204",
+    markerNo: 4,
+    name: "Infusion Pump",
+    model: "Terumo TE-LM700",
+    building: "อาคาร B",
+    floor: "ชั้น 1",
+    department: "หอผู้ป่วยศัลยกรรม",
+    statusKey: "ready",
+    statusText: "พร้อมใช้",
+    currentLocation: "อาคาร B · ชั้น 1 · จุด Sub-stock ศัลยกรรม",
+    zoneLabel: "จุด Sub-stock ศัลยกรรม",
+    zoneDuration: "2 ชม. 15 นาที",
+    battery: "100%",
+    pmDate: "28 ม.ค. 2570",
+    x: 16,
+    y: 71,
+    history: [
+        { time: "08:30 น.", detail: "ผ่านการตรวจสอบ ชาร์จแบตเตอรี่เต็ม 100% และจัดเก็บที่จุด Sub-stock ศัลยกรรม" }
+    ]
+},
+{
+    id: "MED-301",
+    markerNo: 1,
+    name: "Infusion Pump",
+    model: "Terumo TE-LM700",
+    building: "อาคาร B",
+    floor: "ชั้น 2",
+    department: "หอผู้ป่วยอายุรกรรม",
+    statusKey: "ready",
+    statusText: "พร้อมใช้",
+    currentLocation: "อาคาร B · ชั้น 2 · ชั้นอุปกรณ์พร้อมใช้",
+    zoneLabel: "ชั้นอุปกรณ์พร้อมใช้",
+    zoneDuration: "5 ชม. 20 นาที",
+    battery: "100%",
+    pmDate: "10 มี.ค. 2570",
+    x: 16,
+    y: 26,
+    history: [
+        { time: "08:00 น.", detail: "ผ่านการตรวจสอบแล้ว ชาร์จแบตเตอรี่เต็ม 100% อยู่บนชั้นอุปกรณ์พร้อมใช้ อาคาร B ชั้น 2" }
+    ]
+},
+{
+    id: "MED-302",
+    markerNo: 2,
+    name: "Infusion Pump",
+    model: "B.Braun Infusomat Space",
+    building: "อาคาร B",
+    floor: "ชั้น 2",
+    department: "หอผู้ป่วยอายุรกรรม",
+    statusKey: "bedside",
+    statusText: "กำลังใช้งาน (ข้างเตียง)",
+    currentLocation: "อาคาร B · ชั้น 2 · ห้องผู้ป่วยใน · เตียง 1",
+    zoneLabel: "ห้องผู้ป่วยใน · เตียง 1",
+    zoneDuration: "2 ชม. 40 นาที",
+    battery: "85%",
+    pmDate: "18 ธ.ค. 2569",
+    x: 33,
+    y: 22,
+    history: [
+        { time: "08:15 น.", detail: "เครื่องเข้าห้องผู้ป่วย ข้างเตียง 1 ใช้งานข้างเตียงกับผู้ป่วย" }
+    ]
+},
+{
+    id: "MED-303",
+    markerNo: 3,
+    name: "Infusion Pump",
+    model: "Terumo TE-LM700",
+    building: "อาคาร B",
+    floor: "ชั้น 2",
+    department: "หอผู้ป่วยศัลยกรรม",
+    statusKey: "checking",
+    statusText: "กำลังตรวจสอบ",
+    currentLocation: "อาคาร B · ชั้น 2 · จุดตรวจสอบอุปกรณ์",
+    zoneLabel: "จุดตรวจสอบอุปกรณ์",
+    zoneDuration: "35 นาที",
+    battery: "72%",
+    pmDate: "25 ม.ค. 2570",
+    x: 74,
+    y: 74,
+    history: [
+        { time: "10:20 น.", detail: "อยู่ที่จุดตรวจสอบ อยู่ระหว่างตรวจและรีเซ็ตระบบ" }
+    ]
+}
 ];
 
 class SceneErrorBoundary extends React.Component {
@@ -642,10 +575,7 @@ function FloorPlan2DCanvas({
 
                 <div className="floorplan-canvas is-all-buildings">
                     <div className="floorplan-unified-buildings">
-                        {[
-                            { title: "อาคาร A", list: buildingADevices },
-                            { title: "อาคาร B", list: buildingBDevices }
-                        ].map((bldg) => (
+                        {[{ title: "อาคาร A", list: buildingADevices }, { title: "อาคาร B", list: buildingBDevices }].map((bldg) => (
                             <div key={bldg.title} className="floorplan-unified-bldg-col">
                                 <div className="floorplan-outer-bldg-header">
                                     <span className="floorplan-outer-bldg-title">{bldg.title}</span>
@@ -907,24 +837,21 @@ function SingleBuildingStructure({
     const wallHeight = 0.96;
     const wallY = 0.09 + wallHeight / 2;
 
-    const vWallSegments = [
-        [topZ, z2dTo3d(95)],
-        [z2dTo3d(145), z2dTo3d(305)],
-        [z2dTo3d(355), bottomZ]
+    const vWallSegments = [[topZ, z2dTo3d(95)],
+    [z2dTo3d(145), z2dTo3d(305)],
+    [z2dTo3d(355), bottomZ]
     ];
 
-    const wardBottomSegments = [
-        [wallLeftDivX, x2dTo3d(261)],
-        [x2dTo3d(311), x2dTo3d(401)],
-        [x2dTo3d(451), x2dTo3d(541)],
-        [x2dTo3d(591), x2dTo3d(681)],
-        [x2dTo3d(731), rightX]
+    const wardBottomSegments = [[wallLeftDivX, x2dTo3d(261)],
+    [x2dTo3d(311), x2dTo3d(401)],
+    [x2dTo3d(451), x2dTo3d(541)],
+    [x2dTo3d(591), x2dTo3d(681)],
+    [x2dTo3d(731), rightX]
     ];
 
-    const lowerTopSegments = [
-        [wallLeftDivX, x2dTo3d(325)],
-        [x2dTo3d(385), x2dTo3d(600)],
-        [x2dTo3d(660), rightX]
+    const lowerTopSegments = [[wallLeftDivX, x2dTo3d(325)],
+    [x2dTo3d(385), x2dTo3d(600)],
+    [x2dTo3d(660), rightX]
     ];
 
     return (
@@ -1112,11 +1039,10 @@ function SingleBuildingStructure({
                                 {partitionMaterial}
                             </mesh>
                         ))}
-                        {[
-                            [261, 311],
-                            [401, 451],
-                            [541, 591],
-                            [681, 731]
+                        {[[261, 311],
+                        [401, 451],
+                        [541, 591],
+                        [681, 731]
                         ].map(([dA, dB], idx) => (
                             <DoorOpening3D
                                 key={`ward-door-${buildingTitle}-${story.id}-${idx}`}
@@ -1151,9 +1077,8 @@ function SingleBuildingStructure({
                                 {partitionMaterial}
                             </mesh>
                         ))}
-                        {[
-                            [325, 385],
-                            [600, 660]
+                        {[[325, 385],
+                        [600, 660]
                         ].map(([dA, dB], idx) => (
                             <DoorOpening3D
                                 key={`lower-door-${buildingTitle}-${story.id}-${idx}`}
@@ -1301,10 +1226,7 @@ function HospitalBuildingModel({
     const safeDevices = Array.isArray(devices) ? devices : [];
     const stories = useMemo(
         () =>
-            [
-                { id: "ชั้น 1", y: 0.55 },
-                { id: "ชั้น 2", y: 2.38 }
-            ].filter((story) => floorFilter === "all" || story.id === floorFilter),
+            [{ id: "ชั้น 1", y: 0.55 }, { id: "ชั้น 2", y: 2.38 }].filter((story) => floorFilter === "all" || story.id === floorFilter),
         [floorFilter]
     );
 
@@ -1379,10 +1301,7 @@ function HospitalBuildingModel({
     });
 
     const buildingConfigs = isSplitBuildings
-        ? [
-            { title: "อาคาร A", xOffset: -10.5, zOffset: 0, floorScale: 1 },
-            { title: "อาคาร B", xOffset: 10.5, zOffset: 0, floorScale: 1 }
-        ]
+        ? [{ title: "อาคาร A", xOffset: -10.5, zOffset: 0, floorScale: 1 }, { title: "อาคาร B", xOffset: 10.5, zOffset: 0, floorScale: 1 }]
         : [{ title: buildingName, xOffset: 0, zOffset: 0, floorScale: 1 }];
 
     return (
@@ -1455,10 +1374,7 @@ function Building3DCanvas({
 
     const stories = useMemo(
         () =>
-            [
-                { id: "ชั้น 1", y: 0.55 },
-                { id: "ชั้น 2", y: 2.38 }
-            ].filter((story) => floorFilter === "all" || story.id === floorFilter),
+            [{ id: "ชั้น 1", y: 0.55 }, { id: "ชั้น 2", y: 2.38 }].filter((story) => floorFilter === "all" || story.id === floorFilter),
         [floorFilter]
     );
 
@@ -1511,11 +1427,7 @@ function Building3DCanvas({
             <div className="bldg3d-viewport r3f-viewport">
                 <div className="scene-3d-floating-controls">
                     <div className="floor-chip-group" role="group" aria-label="เลือกชั้นอาคาร">
-                        {[
-                            { value: "all", label: "ทั้งหมด" },
-                            { value: "ชั้น 1", label: "ชั้น 1" },
-                            { value: "ชั้น 2", label: "ชั้น 2" }
-                        ].map((fl) => (
+                        {[{ value: "all", label: "ทั้งหมด" }, { value: "ชั้น 1", label: "ชั้น 1" }, { value: "ชั้น 2", label: "ชั้น 2" }].map((fl) => (
                             <button
                                 type="button"
                                 key={fl.value}
@@ -1805,7 +1717,7 @@ function DeviceDetailModal({ device, isOpen, onClose, showHistory, onOpenHistory
                             onClick={onClose}
                             aria-label="ปิดหน้าต่างรายละเอียดเครื่อง"
                         >
-                            <IconX size={18} />
+                            <IconX size={16} />
                         </button>
                     </div>
 
@@ -1824,7 +1736,7 @@ function DeviceDetailModal({ device, isOpen, onClose, showHistory, onOpenHistory
                                     </div>
                                 ) : (
                                     <div className="device-photo-frame">
-                                        <IconDeviceImac size={46} stroke={1.6} />
+                                        <IconDeviceImac size={36} stroke={1.6} />
                                         <span>{device.model}</span>
                                     </div>
                                 )}
@@ -1834,7 +1746,7 @@ function DeviceDetailModal({ device, isOpen, onClose, showHistory, onOpenHistory
                                 <dl className="device-spec-list">
                                     <div className="spec-item">
                                         <dt>
-                                            <IconMapPin size={15} style={{ color: "#475569" }} />
+                                            <IconMapPin size={14} style={{ color: "#475569" }} />
                                             ตำแหน่งปัจจุบัน
                                         </dt>
                                         <dd>{renderLocationLines(device.currentLocation)}</dd>
@@ -1853,7 +1765,7 @@ function DeviceDetailModal({ device, isOpen, onClose, showHistory, onOpenHistory
                                                             borderColor: `${statusMeta.color}40`
                                                         }}
                                                     >
-                                                        <StatusIcon size={14} stroke={2.2} />
+                                                        <StatusIcon size={12} stroke={2.2} />
                                                     </span>
                                                 );
                                             })()}
@@ -1866,7 +1778,7 @@ function DeviceDetailModal({ device, isOpen, onClose, showHistory, onOpenHistory
 
                                     <div className="spec-item">
                                         <dt>
-                                            <IconClock size={15} style={{ color: "#475569" }} />
+                                            <IconClock size={14} style={{ color: "#475569" }} />
                                             เวลาที่อยู่ในโซน
                                         </dt>
                                         <dd className="spec-single-line">{device.zoneDuration}</dd>
@@ -1874,7 +1786,7 @@ function DeviceDetailModal({ device, isOpen, onClose, showHistory, onOpenHistory
 
                                     <div className="spec-item">
                                         <dt>
-                                            <IconBatteryCharging size={15} style={{ color: "#475569" }} />
+                                            <IconBatteryCharging size={14} style={{ color: "#475569" }} />
                                             แบตเตอรี่
                                         </dt>
                                         <dd className="spec-single-line">{device.battery}</dd>
@@ -1882,7 +1794,7 @@ function DeviceDetailModal({ device, isOpen, onClose, showHistory, onOpenHistory
 
                                     <div className="spec-item">
                                         <dt>
-                                            <IconCalendarEvent size={15} style={{ color: "#475569" }} />
+                                            <IconCalendarEvent size={14} style={{ color: "#475569" }} />
                                             กำหนดรอบ PM
                                         </dt>
                                         <dd className="spec-single-line">{device.pmDate}</dd>
@@ -1898,7 +1810,7 @@ function DeviceDetailModal({ device, isOpen, onClose, showHistory, onOpenHistory
                             className="history-btn"
                             onClick={onOpenHistory}
                         >
-                            <IconHistory size={17} />
+                            <IconHistory size={15} />
                             ดูประวัติ
                         </button>
                     </div>
@@ -1955,16 +1867,7 @@ export default function FloorPlanPage({
         }
 
         onClearFocusTarget();
-    }, [
-        focusTarget,
-        onChangeBuilding,
-        onChangeFloor,
-        onChangeStatus,
-        onChangeDepartment,
-        onChangeSearch,
-        onSelectDevice,
-        onClearFocusTarget
-    ]);
+    }, [focusTarget, onChangeBuilding, onChangeFloor, onChangeStatus, onChangeDepartment, onChangeSearch, onSelectDevice, onClearFocusTarget]);
 
     const safeDevices = useMemo(() => {
         const base = Array.isArray(devices) ? devices : [];

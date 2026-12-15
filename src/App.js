@@ -17,8 +17,8 @@ import {
 } from "@tabler/icons-react";
 import bhLogo from "./bangkok-hospital-logo.png";
 import infusionPumpImg from "./infusion-pump.jpg";
-import FloorPlanPage from "./FloorPlanView";
-import AlertsView from "./AlertsView";
+import FloorPlanPage from "./components/FloorPlanView";
+import AlertsView from "./components/AlertsView";
 import "./App.css";
 
 // ======================================
@@ -499,6 +499,7 @@ function BuildingSection({ building, selectedStatus, onOpenBuildingMap }) {
           <h3>{building.name}</h3>
           <span>รวมทั้งหมด {building.total} เครื่อง</span>
         </div>
+        {/* ซ่อนปุ่ม/ข้อความ "ดูทั้งหมด" ชั่วคราว */}
         <span
           className="text-button is-disabled"
           aria-disabled="true"
