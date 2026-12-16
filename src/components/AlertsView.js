@@ -7,7 +7,6 @@ import {
   IconClipboardList,
   IconActivity,
   IconBuilding,
-  IconArrowRight,
   IconCircleCheck
 } from "@tabler/icons-react";
 import "../css/AlertsView.css";
@@ -24,7 +23,6 @@ export default function AlertsView({ onOpenFloorPlan }) {
       title: "เครื่องถูกใช้ซ้ำโดยไม่ผ่านการตรวจสอบ",
       meta: "MED-104 · อาคาร A ชั้น 2 โซนรับคืนอุปกรณ์",
       detail: "ตรวจพบการนำเครื่องออกจากโซนรับคืนโดยยังไม่ได้ผ่านกระบวนการตรวจสอบและรีเซ็ตของฝ่าย Biomedical Engineering",
-      // ข้อมูลเป้าหมายสำหรับส่งต่อไปเปิดและโฟกัสบนหน้า FloorPlanView
       target: {
         deviceId: "MED-104",
         building: "อาคาร A",
@@ -53,7 +51,7 @@ export default function AlertsView({ onOpenFloorPlan }) {
       level: "แจ้งให้ทราบ",
       tone: "info",
       title: "Tag แบตเตอรี่ต่ำ",
-      meta: "MED-104 · อาคาร A ชั้น 2 โซนรับคืนอุปกรณ์ (แบตเตอรี่ 58%)",
+      meta: "MED-104 · อาคาร A ชั้น 2 โซนรับคืนอุปกรณ์",
       detail: "ระดับแบตเตอรี่ของ Tag ต่ำกว่าเกณฑ์ที่กำหนด ควรเปลี่ยน Tag หรือตรวจสอบสัญญาณระหว่างรอตรวจสอบเครื่อง",
       target: {
         deviceId: "MED-104",
@@ -184,22 +182,6 @@ export default function AlertsView({ onOpenFloorPlan }) {
 
   const activeTicket = selectedTicket || ticketItems[0];
 
-  // ปิดการทำงานฟังก์ชันกดดูบนผัง / กระโดดไปหน้าแผนผังชั่วคราว (คอมเมนต์โค้ดเดิมไว้):
-  /*
-  const handleOpenOnFloorPlan = (target) => {
-    if (typeof onOpenFloorPlan !== "function" || !target) return;
-    onOpenFloorPlan({
-      deviceId: target.deviceId || "",
-      building: target.building || "all",
-      floor: target.floor || "all",
-      status: target.status || "all",
-      department: target.department || "all",
-      searchQuery: target.searchQuery || target.deviceId || "",
-      openDetail: Boolean(target.openDetail)
-    });
-  };
-  */
-
   return (
     <div className="dashboard-content alerts-page">
       <div className="alerts-top-grid">
@@ -211,15 +193,6 @@ export default function AlertsView({ onOpenFloorPlan }) {
               </span>
               <h3>รายการแจ้งเตือน</h3>
             </div>
-            {/* ซ่อนปุ่ม/ป้าย ดูทั้งหมด:
-            <span
-              className="alert-view-all-btn is-disabled"
-              aria-disabled="true"
-            >
-              <span>ดูทั้งหมด</span>
-              <IconArrowRight size={16} />
-            </span>
-            */}
           </div>
 
           <div className="alert-notice-stack">
@@ -239,20 +212,6 @@ export default function AlertsView({ onOpenFloorPlan }) {
                     <p className="alert-notice-extra">{item.detail}</p>
                   )}
                 </div>
-                {/* ปิดปุ่ม "ดูบนผัง" ในรายการแจ้งเตือนชั่วคราว (คอมเมนต์โค้ดเดิมไว้):
-                {typeof onOpenFloorPlan === "function" && (
-                  <button
-                    type="button"
-                    className="alert-inline-link"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleOpenOnFloorPlan(item.target);
-                    }}
-                  >
-                    ดูบนผัง
-                  </button>
-                )}
-                */}
               </div>
             ))}
           </div>
@@ -266,52 +225,29 @@ export default function AlertsView({ onOpenFloorPlan }) {
               </span>
               <h3>เครื่องที่ถึงรอบ PM</h3>
             </div>
-            {/* ซ่อนปุ่ม/ป้าย ดูทั้งหมด:
-            <span
-              className="alert-view-all-btn is-disabled"
-              aria-disabled="true"
-            >
-              <span>ดูทั้งหมด</span>
-              <IconArrowRight size={16} />
-            </span>
-            */}
           </div>
 
-          <div className="pm-table-wrap">
-            <table className="pm-schedule-table">
-              <thead>
-                <tr>
-                  <th>หมายเลขครุภัณฑ์</th>
-                  <th>อาคาร</th>
-                  <th>ชั้น</th>
-                  <th>ห้อง</th>
-                  <th>วันที่ครบกำหนด</th>
-                  <th>สถานะ</th>
-                </tr>
-              </thead>
-              <tbody>
-                {pmScheduleRows.map((row) => (
-                  <tr
-                    key={row.code}
-                  /* ปิดการคลิกแถวตาราง PM เพื่อกระโดดไปหน้าแผนผังชั่วคราว:
-                  style={{ cursor: typeof onOpenFloorPlan === "function" ? "pointer" : "default" }}
-                  onClick={() => handleOpenOnFloorPlan(row.target)}
-                  */
-                  >
-                    <td className="pm-code-cell">{row.code}</td>
-                    <td>{row.building}</td>
-                    <td>{row.floor}</td>
-                    <td>{row.room}</td>
-                    <td>{row.dueDate}</td>
-                    <td>
-                      <span className={`pm-status-tag tone-${row.statusTone}`}>
-                        {row.status}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="pm-cards-list">
+            {pmScheduleRows.map((row) => (
+              <div
+                key={row.code}
+                className={`pm-device-card tone-${row.statusTone}`}
+              >
+                <div className="pm-device-card-top">
+                  <span className="pm-code-badge">{row.code}</span>
+                  <span className={`pm-status-tag tone-${row.statusTone}`}>
+                    {row.status}
+                  </span>
+                </div>
+                <div className="pm-device-location">
+                  {row.building} · {row.floor} · {row.room}
+                </div>
+                <div className="pm-device-card-bottom">
+                  <span className="pm-due-label">ครบกำหนด PM</span>
+                  <strong className="pm-due-value">{row.dueDate}</strong>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
       </div>
@@ -324,15 +260,6 @@ export default function AlertsView({ onOpenFloorPlan }) {
             </span>
             <h3>เครื่องรอตรวจสอบและกำลังตรวจสอบ</h3>
           </div>
-          {/* ซ่อนปุ่ม/ป้าย ดูทั้งหมด:
-          <span
-            className="alert-view-all-btn is-disabled"
-            aria-disabled="true"
-          >
-            <span>ดูทั้งหมด</span>
-            <IconArrowRight size={16} />
-          </span>
-          */}
         </div>
 
         <div className="waiting-zones-grid">
@@ -358,17 +285,6 @@ export default function AlertsView({ onOpenFloorPlan }) {
                         className="waiting-code-btn is-disabled"
                         aria-disabled="true"
                         style={{ cursor: "default", pointerEvents: "none" }}
-                      /* ปิดการกดปุ่มรหัสเครื่องเพื่อไปหน้าแผนผังชั่วคราว:
-                      onClick={() =>
-                        handleOpenOnFloorPlan({
-                          deviceId: code,
-                          building: zone.building,
-                          floor: zone.floor,
-                          searchQuery: code,
-                          openDetail: true
-                        })
-                      }
-                      */
                       >
                         {code}
                       </span>
@@ -381,17 +297,6 @@ export default function AlertsView({ onOpenFloorPlan }) {
                         className="waiting-code-btn is-disabled"
                         aria-disabled="true"
                         style={{ cursor: "default", pointerEvents: "none" }}
-                      /* ปิดการกดปุ่มรหัสเครื่องเพื่อไปหน้าแผนผังชั่วคราว:
-                      onClick={() =>
-                        handleOpenOnFloorPlan({
-                          deviceId: code,
-                          building: zone.building,
-                          floor: zone.floor,
-                          searchQuery: code,
-                          openDetail: true
-                        })
-                      }
-                      */
                       >
                         {code}
                       </span>
@@ -423,25 +328,6 @@ export default function AlertsView({ onOpenFloorPlan }) {
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <span className="ticket-status-pill">{activeTicket.status}</span>
-                {/* ซ่อนปุ่ม ดูบนผัง ในส่วนสถานะการรับเรื่อง:
-                {onOpenFloorPlan && (
-                  <button
-                    type="button"
-                    className="alert-inline-link"
-                    onClick={() =>
-                      handleOpenOnFloorPlan({
-                        deviceId: activeTicket.deviceId,
-                        building: activeTicket.building,
-                        floor: activeTicket.floor,
-                        searchQuery: activeTicket.deviceId,
-                        openDetail: true
-                      })
-                    }
-                  >
-                    ดูบนผัง
-                  </button>
-                )}
-                */}
               </div>
             </div>
 

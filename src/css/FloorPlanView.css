@@ -129,8 +129,8 @@
 .floorplan-workspace {
     display: flex;
     flex-direction: column;
-    padding: 20px;
-    gap: 20px;
+    padding: 18px;
+    gap: 18px;
     height: auto;
     min-height: 0;
     align-items: stretch;
@@ -140,22 +140,33 @@
 .floorplan-workspace .floorplan-box {
     width: 100%;
     height: auto;
-    min-height: 640px;
+    min-height: 0;
+    gap: 14px;
 }
 
 .floorplan-workspace .floorplan-canvas {
-    min-height: 560px;
+    flex: 0 0 auto;
+    min-height: 0;
+    height: auto;
+    padding: 16px 14px;
+}
+
+.floorplan-workspace .floorplan-stage {
+    max-width: 780px;
+    margin: 0 auto;
+    max-height: 410px;
 }
 
 .floorplan-workspace .r3f-viewport {
-    min-height: 560px;
-    height: 560px;
+    flex: 0 0 auto;
+    min-height: 410px;
+    height: 410px;
 }
 
 .floorplan-workspace .equipment-list-panel {
     width: 100%;
     height: auto;
-    max-height: 360px;
+    max-height: 340px;
 }
 
 .floorplan-box {
@@ -787,6 +798,21 @@
     font-weight: 700;
     border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
     white-space: nowrap;
+}
+
+.status-pill-lines {
+    display: inline-flex;
+    align-items: center;
+}
+
+.status-line-desktop {
+    display: inline;
+    white-space: nowrap;
+}
+
+.status-line-mobile-main,
+.status-line-mobile-sub {
+    display: none;
 }
 
 .status-dot {
@@ -1433,7 +1459,7 @@
 }
 
 /* =================================
-   FLOOR PLAN RESPONSIVE
+   FLOOR PLAN RESPONSIVE (MOBILE REFINED)
 ================================= */
 
 @media (max-width: 1200px) {
@@ -1454,14 +1480,69 @@
 }
 
 @media (max-width: 760px) {
+    .filter-toolbar {
+        padding: 12px;
+    }
+
+    .filter-controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .view-mode-switch {
+        grid-column: 1 / -1;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .view-mode-btn {
+        justify-content: center;
+        width: 100%;
+        height: 34px;
+    }
+
+    .filter-select {
+        min-width: 0;
+        width: 100%;
+        height: 38px;
+        min-height: 38px;
+        font-size: 12.5px;
+    }
+
+    .filter-select-status {
+        grid-column: auto;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .search-input-box {
+        grid-column: 1 / -1;
+        min-width: 0;
+        width: 100%;
+        height: 38px;
+        min-height: 38px;
+    }
 
     .detail-grid,
     .detail-modal-grid {
         grid-template-columns: 1fr;
     }
 
+    .history-modal-backdrop {
+        padding: 12px;
+    }
+
+    .history-modal-card,
     .detail-modal-card {
-        max-width: 94vw;
+        max-width: 100%;
+        max-height: 90vh;
+        border-radius: 14px;
+    }
+
+    .detail-modal-body {
+        padding: 12px;
     }
 
     .detail-modal-grid {
@@ -1469,34 +1550,133 @@
     }
 
     .detail-modal-card .device-photo-placeholder {
-        min-height: 145px;
+        min-height: 135px;
         padding: 10px;
     }
 
     .detail-modal-card .device-photo-img {
-        max-height: 115px;
+        max-height: 110px;
     }
 
-    .floorplan-workspace,
-    .filter-toolbar {
-        padding: 12px;
-    }
-
-    .floorplan-workspace .floorplan-box {
-        min-height: 440px;
-    }
-
-    .floorplan-topbar {
+    .detail-modal-card .spec-item {
+        flex-direction: column;
         align-items: flex-start;
+        gap: 3px;
+        padding: 8px 10px;
+    }
+
+    .detail-modal-card .spec-item dt {
+        min-width: 0;
+        font-size: 11px;
+    }
+
+    .detail-modal-card .history-modal-footer {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .detail-modal-card .history-btn,
+    .history-modal-done-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .history-modal-item {
+        flex-direction: column;
+        gap: 4px;
         padding: 10px 12px;
     }
 
-    .floorplan-canvas {
-        min-height: 380px;
+    .floorplan-workspace {
+        padding: 12px;
+        gap: 14px;
+    }
+
+    .floorplan-workspace .floorplan-box {
+        min-height: 0;
+        gap: 12px;
+    }
+
+    .floorplan-topbar {
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 10px 12px;
+        min-height: auto;
+        border-radius: 12px;
+    }
+
+    .floorplan-topbar>div {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .floorplan-count-pill {
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+
+    .floorplan-workspace .floorplan-canvas {
+        min-height: 0;
+        padding: 10px 8px;
+        border-radius: 12px;
+    }
+
+    .floorplan-workspace .floorplan-stage {
+        max-height: 245px;
+    }
+
+    .floorplan-building-tag {
+        top: 8px;
+        left: 10px;
+        font-size: 11px;
+        padding: 4px 10px;
     }
 
     .floorplan-svg {
         height: 100%;
+    }
+
+    .map-pin {
+        gap: 2px;
+    }
+
+    .pin-badge {
+        width: 15px;
+        height: 15px;
+        font-size: 9px;
+    }
+
+    .pin-circle {
+        width: 24px;
+        height: 24px;
+        border-width: 2px;
+    }
+
+    .pin-card {
+        padding: 2px 5px;
+        border-radius: 6px;
+    }
+
+    .pin-card strong {
+        font-size: 9px;
+        line-height: 1.1;
+    }
+
+    .pin-card small {
+        display: none;
+    }
+
+    .map-pin.is-compact .pin-circle {
+        width: 21px;
+        height: 21px;
+    }
+
+    .map-pin.is-compact .pin-card strong {
+        font-size: 8px;
+    }
+
+    .map-pin.is-compact .pin-card small {
+        display: none;
     }
 
     .scene-3d-floating-controls {
@@ -1529,9 +1709,9 @@
     }
 
     .r3f-viewport {
-        min-height: 380px;
-        height: 380px;
-        border-radius: 14px;
+        min-height: 360px;
+        height: 360px;
+        border-radius: 12px;
     }
 
     .r3f-device-pin {
@@ -1558,20 +1738,94 @@
     .r3f-pin-label small {
         display: none;
     }
+
+    .equipment-list-panel {
+        border-radius: 14px;
+        height: auto;
+        max-height: 380px;
+    }
+
+    .panel-title-row {
+        padding: 12px 14px;
+    }
+
+    .panel-title-row h3 {
+        font-size: 14px;
+    }
+
+    .equipment-table thead th,
+    .equipment-table td {
+        padding: 9px 8px;
+        font-size: 11.5px;
+    }
+
+    .equipment-table td:last-child {
+        white-space: normal;
+    }
+
+    .status-pill.is-active-usage {
+        align-items: flex-start;
+        border-radius: 12px;
+        padding: 5px 9px;
+        gap: 5px;
+        white-space: normal;
+        max-width: 146px;
+    }
+
+    .status-pill.is-active-usage .status-dot {
+        margin-top: 4px;
+    }
+
+    .status-pill.is-active-usage .status-pill-lines {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1px;
+        line-height: 1.25;
+    }
+
+    .status-pill.is-active-usage .status-line-desktop {
+        display: none;
+    }
+
+    .status-pill.is-active-usage .status-line-mobile-main {
+        display: block;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .status-pill.is-active-usage .status-line-mobile-sub {
+        display: block;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.2;
+        word-break: break-word;
+    }
 }
 
 @media (max-width: 600px) {
-    .search-input-box {
-        max-width: none;
-        min-width: 100%;
-    }
-
     .floorplan-workspace .floorplan-box {
-        min-height: 390px;
+        min-height: 0;
     }
 
-    .r3f-viewport {
-        min-height: 340px;
-        height: 340px;
+    .floorplan-workspace .floorplan-canvas {
+        min-height: 0;
+        padding: 8px 6px;
+    }
+
+    .floorplan-workspace .floorplan-stage {
+        max-height: 215px;
+    }
+
+    .floorplan-workspace .r3f-viewport {
+        min-height: 260px;
+        height: 260px;
+    }
+}
+
+@media (max-width: 380px) {
+    .filter-controls {
+        grid-template-columns: 1fr;
     }
 }

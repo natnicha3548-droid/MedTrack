@@ -3,7 +3,6 @@
    MedTrack · Bangkok Hospital Chiang Mai
    ====================================== */
 
-/* ธีมเรียบคมสไตล์ Bangkok Hospital Chiang Mai (ไม่ไล่สี ขอบบางคม) */
 .alerts-page {
   display: flex;
   flex-direction: column;
@@ -88,32 +87,6 @@
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
-
-/* ซ่อนสไตล์ปุ่ม/ป้าย ดูทั้งหมด:
-.alert-view-all-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #EFF6FF;
-  border: 1px solid #BFDBFE;
-  border-radius: 999px;
-  padding: 6px 13px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #1D4ED8;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: all 0.18s ease;
-}
-
-.alert-view-all-btn:hover {
-  background: linear-gradient(110deg, #DC2626 0%, #EF4444 100%);
-  border-color: #FCA5A5;
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
-}
-*/
 
 .alert-notice-stack {
   display: flex;
@@ -229,85 +202,95 @@
   white-space: normal;
 }
 
-.alert-inline-link {
-  background-color: #ffffff;
-  color: #12357A;
-  border: 1px solid #CBD5E1;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  flex-shrink: 0;
-  white-space: nowrap;
-  transition: all 0.16s ease;
-}
-
-.alert-inline-link:hover {
-  background-color: #C81E2B;
-  border-color: #C81E2B;
-  color: #ffffff;
-}
-
-.pm-table-wrap {
+/* การ์ดเครื่องที่ถึงรอบ PM: แสดงครบทุกการ์ดเต็มพื้นที่ สัดส่วนสมดุลทั้งบน Desktop และ Mobile */
+.pm-cards-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
   width: 100%;
-  overflow-x: auto;
-  border-radius: 10px;
-  border: 1px solid #E2E8F0;
-  background-color: #ffffff;
   flex: 1 1 auto;
 }
 
-.pm-schedule-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  text-align: left;
+.pm-device-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  border-left-width: 4px;
+  background-color: #FAFBFC;
+  min-width: 0;
 }
 
-.pm-schedule-table thead {
-  background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+.pm-device-card.tone-overdue {
+  border-left-color: #C81E2B;
+  background-color: #FFFDFD;
+}
+
+.pm-device-card.tone-upcoming {
+  border-left-color: #D97706;
+  background-color: #ffffff;
+}
+
+.pm-device-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pm-code-badge {
+  font-size: 14px;
+  font-weight: 800;
   color: #12357A;
-  border-bottom: 1.5px solid #BFDBFE;
-}
-
-.pm-schedule-table th {
-  padding: 10px 12px;
-  font-weight: 700;
-  font-size: 12.5px;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
-.pm-schedule-table td {
-  padding: 10px 12px;
-  border-top: 1px solid #EFF6FF;
+.pm-device-location {
+  font-size: 12px;
+  font-weight: 500;
   color: #334155;
-  vertical-align: middle;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pm-device-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #E2E8F0;
+  font-size: 12px;
+}
+
+.pm-due-label {
+  color: #64748B;
+  font-weight: 500;
   white-space: nowrap;
 }
 
-.pm-schedule-table tbody tr:nth-child(even) {
-  background: #F8FAFC;
-}
-
-.pm-schedule-table tbody tr:hover {
-  background-color: #F8FAFC;
-}
-
-.pm-code-cell {
+.pm-due-value {
+  color: #0F172A;
   font-weight: 700;
-  color: #1D4ED8;
   white-space: nowrap;
 }
 
 .pm-status-tag {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .pm-status-tag.tone-overdue {
@@ -523,30 +506,151 @@
 }
 
 @media (max-width: 640px) {
-  .alert-panel-card {
-    padding: 16px;
+  .alerts-page {
+    padding: 12px;
+    gap: 14px;
+    border-radius: 10px;
   }
 
-  .waiting-zones-grid {
-    grid-template-columns: 1fr;
+  .alerts-top-grid,
+  .alerts-bottom-grid {
+    gap: 14px;
+  }
+
+  .alert-panel-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .alert-panel-header {
+    min-height: 40px;
+    padding-bottom: 10px;
+    gap: 8px;
+  }
+
+  .alert-panel-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+
+  .alert-panel-header h3 {
+    font-size: 15px;
+    white-space: normal;
+    line-height: 1.3;
   }
 
   .alert-notice-row {
     flex-wrap: wrap;
+    align-items: flex-start;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .alert-level-badge {
+    min-width: auto;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .alert-notice-content {
+    flex: 1 1 100%;
+    order: 3;
+  }
+
+  .alert-notice-content strong {
+    white-space: normal;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  .alert-notice-content small {
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .pm-cards-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .pm-device-card {
+    padding: 10px 12px;
+  }
+
+  .pm-device-location {
+    white-space: normal;
+  }
+
+  .waiting-zones-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .waiting-zone-header {
+    padding: 8px 10px;
+    font-size: 11.5px;
+  }
+
+  .waiting-zone-count {
+    padding: 12px 8px 8px;
+  }
+
+  .waiting-zone-count strong {
+    font-size: 24px;
+  }
+
+  .waiting-zone-count span {
+    font-size: 12px;
+  }
+
+  .waiting-zone-codes {
+    flex-wrap: wrap;
+    padding: 10px 8px;
+    gap: 6px;
+    min-height: 46px;
+  }
+
+  .waiting-code-btn {
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+
+  .ticket-detail-box {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .ticket-top-row {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+
+  .ticket-code {
+    font-size: 15.5px;
+  }
+
+  .ticket-device-sub {
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .ticket-meta-row {
+    gap: 10px;
+    font-size: 12.5px;
+  }
+
+  .ticket-meta-row dd {
+    white-space: normal;
+    word-break: break-word;
   }
 }
 
-/* ซ่อนสไตล์สถานะปิดใช้งานของปุ่ม/ป้าย ดูทั้งหมด:
-.alert-view-all-btn.is-disabled,
-.alert-view-all-btn.is-disabled:hover,
-.alert-view-all-btn.is-disabled:focus,
-.alert-view-all-btn.is-disabled:active {
-  background: #EFF6FF;
-  border-color: #BFDBFE;
-  color: #1D4ED8;
-  cursor: default;
-  pointer-events: none;
-  box-shadow: none;
-  outline: none;
+@media (max-width: 380px) {
+  .waiting-zones-grid {
+    grid-template-columns: 1fr;
+  }
 }
-*/

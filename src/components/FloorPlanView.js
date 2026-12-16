@@ -505,23 +505,20 @@ function SingleFloorPlan2DBox({
 }) {
     const isAllFloors = floorName === "ทุกชั้น";
     const floorsToRender = isAllFloors ? ["ชั้น 1", "ชั้น 2"] : [floorName];
+    const badgeLabel = isAllFloors
+        ? `2D · ${buildingTitle} · ทุกชั้น`
+        : `2D · ${buildingTitle} · ${floorName}`;
 
     return (
         <div className="floorplan-split-card">
             <div className="floorplan-topbar">
                 <div>
-                    <span className="floorplan-badge">2D · {buildingTitle}</span>
+                    <span className="floorplan-badge">{badgeLabel}</span>
                 </div>
                 <span className="floorplan-count-pill">{devices.length} รายการ</span>
             </div>
 
             <div className={`floorplan-canvas ${isAllFloors ? "is-all-floors" : ""}`}>
-                {!isAllFloors && (
-                    <div className="floorplan-building-tag">
-                        <div>{buildingTitle} · {floorName}</div>
-                    </div>
-                )}
-
                 <div className="floorplan-floors-stack">
                     {floorsToRender.map((fl) => (
                         <FloorPlan2DStage
@@ -1366,7 +1363,10 @@ function Building3DCanvas({
     const overlayRefs = useRef({});
 
     const isAllBuildings = buildingName === "ทุกอาคาร";
-    const activeBuildingLabel = isAllBuildings ? "แยก อาคาร A และ อาคาร B" : buildingName;
+    const floorSuffix = floorFilter === "all" ? "ทุกชั้น" : floorFilter;
+    const activeBuildingLabel = isAllBuildings
+        ? `แยก อาคาร A และ อาคาร B · ${floorSuffix}`
+        : `${buildingName} · ${floorSuffix}`;
     const safeDevices = Array.isArray(devices) ? devices : [];
     const visibleDevices = safeDevices.filter(
         (device) => isAllBuildings || device.building === buildingName
@@ -1562,20 +1562,33 @@ function EquipmentListPanel({ devices, selectedDeviceId, onSelectDevice, statusL
                                         <small className="row-sublocation">{device.building} · {device.floor}</small>
                                     </td>
                                     <td>
-                                        <span
-                                            className="status-pill"
-                                            style={{
-                                                color: statusMeta.color,
-                                                background: `${statusMeta.color}14`,
-                                                borderColor: `${statusMeta.color}40`
-                                            }}
-                                        >
-                                            <span
-                                                className="status-dot"
-                                                style={{ background: statusMeta.color }}
-                                            />
-                                            <span className="status-pill-single">{statusMeta.label}</span>
-                                        </span>
+                                        {(() => {
+                                            const activeMatch = String(statusMeta.label || "").match(/^(กำลังใช้งาน)\s*(\(.+\))$/);
+                                            return (
+                                                <span
+                                                    className={`status-pill ${activeMatch ? "is-active-usage" : ""}`}
+                                                    style={{
+                                                        color: statusMeta.color,
+                                                        background: `${statusMeta.color}14`,
+                                                        borderColor: `${statusMeta.color}40`
+                                                    }}
+                                                >
+                                                    <span
+                                                        className="status-dot"
+                                                        style={{ background: statusMeta.color }}
+                                                    />
+                                                    {activeMatch ? (
+                                                        <span className="status-pill-lines">
+                                                            <span className="status-line-desktop">{statusMeta.label}</span>
+                                                            <span className="status-line-mobile-main">{activeMatch[1]}</span>
+                                                            <span className="status-line-mobile-sub">{activeMatch[2]}</span>
+                                                        </span>
+                                                    ) : (
+                                                        <span className="status-pill-single">{statusMeta.label}</span>
+                                                    )}
+                                                </span>
+                                            );
+                                        })()}
                                     </td>
                                 </tr>
                             );
@@ -1656,15 +1669,7 @@ function DeviceHistoryModal({ device, isOpen, onClose }) {
                     )}
                 </div>
 
-                <div className="history-modal-footer">
-                    <button
-                        type="button"
-                        className="history-modal-done-btn"
-                        onClick={onClose}
-                    >
-                        ปิด
-                    </button>
-                </div>
+
             </div>
         </div>
     );
